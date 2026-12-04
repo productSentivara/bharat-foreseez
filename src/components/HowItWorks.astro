@@ -1,0 +1,63 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { steps } from '../data/content';
+---
+
+<section class="section how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-head centered">
+      <Eyebrow>HOW IT WORKS</Eyebrow>
+      <h2>Have a take? <span>Make the call.</span></h2>
+      <p>Four simple steps. Zero jargon. Just your instinct versus the outcome.</p>
+      <span class="scribble">easy as 1, 2, 3, 4</span>
+    </div>
+
+    <div class="steps-grid">
+      {
+        steps.map((step, i) => (
+          <article class="step-card">
+            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <div class={`step-demo demo-${i}`}>
+              {i === 0 && (
+                <>
+                  <span class="cricket-ball">C</span>
+                  <b>Cricket</b>
+                  <small>24 live questions</small>
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  <div>
+                    <b>YES</b>
+                    <strong>62%</strong>
+                  </div>
+                  <div>
+                    <b>NO</b>
+                    <strong>38%</strong>
+                  </div>
+                </>
+              )}
+              {i === 2 && (
+                <>
+                  <span class="avatar avatar-2">RK</span>
+                  <p>“Form is everything.”</p>
+                  <Icon name="chat" size={18} />
+                </>
+              )}
+              {i === 3 && (
+                <>
+                  <Icon name="trophy" size={25} />
+                  <strong>+120 points</strong>
+                  <small>Call settled</small>
+                </>
+              )}
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

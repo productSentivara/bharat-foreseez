@@ -1,0 +1,16 @@
+---
+import mark from '../assets/bharat-mark.svg';
+
+interface Props {
+  /** White wordmark for dark backgrounds. */
+  light?: boolean;
+}
+
+const { light = false } = Astro.props;
+---
+
+<a class={`logo ${light ? 'logo-light' : ''}`} href="#top" aria-label="Bharat Foreseez home">
+  <img class="logo-mark" src={mark.src} alt="" /><span class="logo-word"
+    ><b>BHARAT</b><span>FORESEEZ</span><i class="logo-bars"><u></u><u></u></i></span
+  >
+</a>

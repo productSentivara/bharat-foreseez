@@ -1,0 +1,22 @@
+---
+import mark from '../../assets/bharat-mark.svg';
+
+interface Props {
+  /** Screen title shown in the app header. */
+  title: string;
+  /** Adds a `phone-<variant>` class. */
+  variant: 'question' | 'debate' | 'rank' | 'points';
+}
+
+const { title, variant } = Astro.props;
+---
+
+<div class={`phone phone-${variant}`}>
+  <div class="phone-screen">
+    <div class="phone-status"><span>9:41</span><span>● ◒</span></div>
+    <div class="phone-head">
+      <img class="mini-logo" src={mark.src} alt="" /><b>{title}</b><span class="avatar avatar-1">A</span>
+    </div>
+    <slot />
+  </div>
+</div>

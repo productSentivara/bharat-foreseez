@@ -1,0 +1,36 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { faqs, site } from '../data/content';
+
+// The accordion behaviour lives in src/scripts/interactions.ts. The first item starts open.
+---
+
+<section class="section faq-section" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-intro">
+      <Eyebrow>GOOD TO KNOW</Eyebrow>
+      <h2>Questions?<br /><span>We called it.</span></h2>
+      <p>Everything you need to know before making your first call.</p>
+      <a href={`mailto:${site.contactEmail}`} class="inline-link">Still curious? Talk to us <Icon name="arrow" size={17} /></a>
+    </div>
+    <div class="faq-list" data-faq>
+      {
+        faqs.map((faq, i) => (
+          <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
+            <button aria-expanded={i === 0 ? 'true' : 'false'}>
+              <span>
+                <b>{String(i + 1).padStart(2, '0')}</b>
+                {faq.question}
+              </span>
+              <Icon name="chevron" size={20} />
+            </button>
+            <div class="faq-answer">
+              <p>{faq.answer}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

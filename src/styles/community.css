@@ -1,0 +1,202 @@
+/* Community section (#leaderboard): marquee, stats band and sample quotes. */
+
+.social-section {
+  padding: 0 0 110px;
+  color: #fff;
+  background: var(--black);
+}
+
+/* Outlined text scrolling across a slightly tilted band */
+.social-marquee {
+  display: flex;
+  align-items: center;
+  height: 86px;
+  overflow: hidden;
+  border-top: 1px solid #ffffff29;
+  border-bottom: 1px solid #ffffff29;
+  color: #0000;
+  background: #121214;
+  font: 800 48px Plus Jakarta Sans;
+  letter-spacing: -2px;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px #ffffff80;
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.social-marquee span {
+  display: inline-block;
+  padding-right: 15px;
+  animation: 18s linear infinite social-scroll;
+}
+
+@keyframes social-scroll {
+  to {
+    transform: translate(-100%);
+  }
+}
+
+/* ---------- Stats ---------- */
+
+.stats-band {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 180px;
+}
+
+.stats-band div {
+  display: grid;
+  text-align: center;
+}
+
+.stats-band strong {
+  color: var(--saffron);
+  font: 800 42px Plus Jakarta Sans;
+  text-shadow: 3px 3px #7a33008c;
+}
+
+.stats-band span {
+  margin-top: 6px;
+  color: #cfcfd4;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Vertical dividers */
+.stats-band i {
+  width: 1px;
+  height: 50px;
+  background: #fff3;
+}
+
+.placeholder-note {
+  display: block;
+  margin-top: -25px;
+  color: #ffffff59;
+  font-size: 7px;
+  text-align: center;
+}
+
+/* ---------- Quotes ---------- */
+
+.quotes-head {
+  margin: 80px 0 40px;
+  text-align: center;
+}
+
+.quotes-head .eyebrow {
+  justify-content: center;
+  color: #fff;
+}
+
+.quotes-head h2 {
+  font: 800 42px Plus Jakarta Sans;
+  letter-spacing: -2px;
+}
+
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Transitions for the cards are defined with the reveal effect in motion.css */
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 28px;
+  border: 1px solid #ffffff1f;
+  border-radius: 22px;
+  background: #ffffff1a;
+}
+
+.quote-card:hover {
+  border-color: var(--saffron);
+  box-shadow: 7px 9px #ff6a0029;
+  transform: translateY(-7px) rotate(-1deg);
+}
+
+.quote-card:nth-child(2) {
+  background: #128c3e33;
+  transform: rotate(1.5deg);
+}
+
+.quote-card:nth-child(2):hover {
+  transform: translateY(-7px) rotate(-1deg);
+}
+
+.quote-mark {
+  color: var(--saffron);
+  font: 800 40px/1 Georgia;
+}
+
+.quote-card > p {
+  flex: 1;
+  font: 600 14px/1.7 Plus Jakarta Sans;
+}
+
+.quote-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quote-person div {
+  display: grid;
+}
+
+.quote-person b {
+  font-size: 10px;
+}
+
+.quote-person small {
+  margin-top: 3px;
+  color: #b4b4bc;
+  font-size: 7px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width <= 760px) {
+  .social-marquee {
+    height: 65px;
+    font-size: 34px;
+  }
+
+  .stats-band {
+    display: grid;
+    gap: 35px;
+    height: auto;
+    padding: 65px 0 30px;
+  }
+
+  .stats-band i {
+    display: none;
+  }
+
+  .stats-band strong {
+    font-size: 38px;
+  }
+
+  .placeholder-note {
+    margin-top: 0;
+  }
+
+  .quotes-head {
+    margin-top: 65px;
+  }
+
+  .quotes-head h2 {
+    font-size: 34px;
+  }
+
+  .quotes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-card {
+    min-height: 210px;
+  }
+}

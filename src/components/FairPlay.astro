@@ -1,0 +1,34 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { fairPlay } from '../data/content';
+---
+
+<section class="section fair-section" id="fair-play">
+  <div class="container fair-card">
+    <div class="fair-copy">
+      <Eyebrow>FAIR PLAY, ALWAYS</Eyebrow>
+      <h2>Clear rules.<br /><span>Credible results.</span></h2>
+      <p>No mystery math. Every call is resolved using a named, official source you can check yourself.</p>
+      <div class="fair-badge">
+        <Icon name="shield" size={25} />
+        <div><b>Points only. Always free.</b><span>No real money. No cash value. 18+ only.</span></div>
+      </div>
+    </div>
+    <div class="fair-list">
+      {
+        fairPlay.map((item) => (
+          <div class="fair-item">
+            <span>
+              <Icon name="check" size={18} />
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

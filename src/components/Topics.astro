@@ -1,0 +1,32 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { topics } from '../data/content';
+---
+
+<section class="section topics-section" id="topics">
+  <div class="container">
+    <div class="section-head split-head">
+      <div>
+        <Eyebrow>FIND YOUR THING</Eyebrow>
+        <h2>Big questions.<br /><span>Every kind of curious.</span></h2>
+      </div>
+      <p>Whatever you follow, there’s a conversation waiting for your take.</p>
+    </div>
+    <div class="topic-filter-row"><span>YOUR FEED, YOUR RULES</span><b>Pick a rabbit hole ↓</b></div>
+    <div class="topics-grid">
+      {
+        topics.map((topic) => (
+          <a href="#download" class={`topic-card topic-${topic.color}`}>
+            <span class="topic-icon">{topic.icon}</span>
+            <div>
+              <h3>{topic.name}</h3>
+              <p>{topic.live} live</p>
+            </div>
+            <Icon name="arrow" size={20} />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

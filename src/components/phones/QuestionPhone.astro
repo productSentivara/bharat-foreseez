@@ -1,0 +1,13 @@
+---
+import Phone from './Phone.astro';
+import QuestionCard from '../QuestionCard.astro';
+import { secondaryQuestion } from '../../data/content';
+---
+
+<Phone title="Discover" variant="question">
+  <div class="phone-tabs"><b>For you</b><span>Trending</span><span>New</span></div>
+  <QuestionCard compact />
+  <div class="mini-card">
+    <span class="topic-tag coral">{secondaryQuestion.topic}</span><b>{secondaryQuestion.title}</b>
+  </div>
+</Phone>

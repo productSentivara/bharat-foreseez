@@ -1,0 +1,246 @@
+/* Page defaults, layout helpers and pieces shared by several sections. */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+}
+
+:root {
+  color: var(--ink);
+  background: var(--off-white);
+  font-synthesis: none;
+  font-family: Inter, sans-serif;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--saffron);
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: min(1200px, 100% - 48px);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 112px 0;
+}
+
+/* ---------- Cursor glow (desktop only) ---------- */
+
+.cursor-glow {
+  position: fixed;
+  top: var(--mouse-y);
+  left: var(--mouse-x);
+  z-index: 999;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6a0033, #0000 68%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* ---------- Buttons and links ---------- */
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 21px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-dark {
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 8px 20px #14181b29;
+}
+
+.button-dark:hover {
+  color: var(--ink);
+  background: var(--saffron);
+  box-shadow: 0 9px #ff6a002b;
+}
+
+.button-white {
+  min-height: 54px;
+  padding: 0 25px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 14px 30px #0003;
+}
+
+.button-white:hover {
+  color: var(--ink);
+  background: var(--saffron);
+  box-shadow: 0 9px #0000003d;
+}
+
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--saffron);
+  color: var(--saffron-dark);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: inset 0 -5px #ff6a008c;
+}
+
+/* ---------- Avatars ---------- */
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #433b33;
+  background: #ffd29d;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.avatar-2 {
+  background: #ffbdad;
+}
+
+.avatar-3 {
+  background: #cfe9d8;
+}
+
+.avatar-4 {
+  background: #ffd3a8;
+}
+
+/* ---------- Section headings ---------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 23px;
+  color: var(--saffron-deep);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1.7px;
+}
+
+.eyebrow svg {
+  padding: 2px;
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--saffron);
+}
+
+.eyebrow-light {
+  color: #fff;
+}
+
+.section-head h2,
+.showcase-copy h2,
+.split-head h2,
+.fair-copy h2,
+.faq-intro h2 {
+  font: 800 clamp(38px, 4vw, 52px)/1.1 Plus Jakarta Sans;
+  letter-spacing: -2.3px;
+}
+
+/* The highlighted second half of each heading */
+.section-head h2 span,
+.showcase-copy h2 span,
+.split-head h2 span,
+.fair-copy h2 span,
+.faq-intro h2 span {
+  color: var(--saffron-deep);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 0.18em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.08em;
+}
+
+.section-head > p {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.centered {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.centered .eyebrow {
+  justify-content: center;
+}
+
+@media (width <= 760px) {
+  .container {
+    width: min(100% - 32px, 540px);
+  }
+
+  .section {
+    padding: 78px 0;
+  }
+
+  .section-head h2,
+  .showcase-copy h2,
+  .split-head h2,
+  .fair-copy h2,
+  .faq-intro h2 {
+    font-size: 36px;
+    letter-spacing: -1.8px;
+  }
+}

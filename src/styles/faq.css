@@ -1,0 +1,116 @@
+/* FAQ: sticky intro on the left, accordion on the right. */
+
+.faq-section {
+  background: #fff;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  align-items: start;
+  gap: 110px;
+}
+
+.faq-intro {
+  position: sticky;
+  top: 120px;
+}
+
+.faq-intro > p {
+  max-width: 320px;
+  margin: 22px 0 26px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.faq-item {
+  border-bottom: 1px solid #dfe2e4;
+}
+
+.faq-item.open {
+  border-bottom-color: var(--saffron);
+}
+
+.faq-item button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 0;
+  border: 0;
+  background: 0 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-item.open button {
+  color: var(--saffron-deep);
+}
+
+.faq-item button span {
+  font: 700 14px Plus Jakarta Sans;
+}
+
+/* Question number */
+.faq-item button b {
+  margin-right: 18px;
+  color: var(--saffron-deep);
+  font: 700 9px Inter;
+}
+
+.faq-item.open button b {
+  padding: 4px 6px;
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--saffron);
+}
+
+.faq-item button svg {
+  transition: transform 0.25s;
+}
+
+.faq-item.open button svg {
+  transform: rotate(180deg);
+}
+
+/* Height animates by transitioning the grid row from 0fr to 1fr */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s;
+}
+
+.faq-answer p {
+  padding-right: 60px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item.open .faq-answer p {
+  padding-bottom: 24px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width <= 760px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+
+  .faq-item button span {
+    font-size: 12px;
+  }
+}

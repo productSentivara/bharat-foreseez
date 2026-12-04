@@ -1,0 +1,46 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { quotes, socialMarquee, stats } from '../data/content';
+---
+
+<section class="social-section" id="leaderboard">
+  <div class="social-marquee" aria-hidden="true"><span>{socialMarquee}</span><span>{socialMarquee}</span></div>
+  <div class="container">
+    <div class="stats-band">
+      {
+        stats.map((stat, i) => (
+          <>
+            {i > 0 && <i />}
+            <div>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          </>
+        ))
+      }
+    </div>
+    <small class="placeholder-note">*Illustrative placeholder figures</small>
+
+    <div class="quotes-head">
+      <Eyebrow>WORD ON THE FEED</Eyebrow>
+      <h2>Good calls. Better company.</h2>
+    </div>
+    <div class="quotes-grid">
+      {
+        quotes.map((quote, i) => (
+          <article class="quote-card">
+            <div class="quote-mark">“</div>
+            <p>{quote.text}</p>
+            <div class="quote-person">
+              <span class={`avatar avatar-${i + 2}`}>{quote.initial}</span>
+              <div>
+                <b>{quote.name}</b>
+                <small>{quote.note}</small>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,398 @@
+/* Hero: headline, photo collage with phone mockup, floating chips and the bottom ticker. */
+
+.hero {
+  position: relative;
+  min-height: 710px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--black);
+}
+
+/* Dotted texture, fading out to the right */
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, #fff 1px, #0000 0);
+  background-size: 28px 28px;
+  opacity: 0.12;
+  mask-image: linear-gradient(90deg, #000, #0000 65%);
+}
+
+/* Soft saffron smudge under the copy */
+.hero:after {
+  content: '';
+  position: absolute;
+  bottom: 105px;
+  left: 8%;
+  width: 180px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--saffron);
+  opacity: 0.14;
+  filter: blur(7px);
+  transform: rotate(-8deg);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.orb-one {
+  top: -210px;
+  right: -70px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, #ff6a0038, #ff6a0008 70%);
+}
+
+.orb-two {
+  bottom: -250px;
+  left: 36%;
+  width: 330px;
+  height: 330px;
+  background: #128c3e4d;
+  filter: blur(30px);
+}
+
+.hero-grid {
+  display: grid;
+  position: relative;
+  z-index: 2;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 56px;
+  min-height: 634px;
+}
+
+/* ---------- Copy ---------- */
+
+.hero-copy {
+  padding-bottom: 8px;
+}
+
+.hero h1 {
+  max-width: 590px;
+  font: 800 clamp(52px, 5vw, 72px)/0.98 Plus Jakarta Sans;
+  letter-spacing: -3.8px;
+}
+
+.hero h1 em {
+  color: var(--saffron);
+  font-style: italic;
+  text-shadow: 3px 3px #7a330080;
+}
+
+.hero-copy > p {
+  max-width: 520px;
+  margin: 26px 0 30px;
+  color: #ffffffc7;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.text-link:hover {
+  color: var(--saffron);
+}
+
+.text-link span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+}
+
+.microcopy {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 24px;
+  color: #ffffff94;
+  font-size: 11px;
+}
+
+/* Dot separators */
+.microcopy i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--saffron);
+}
+
+/* ---------- Visual ---------- */
+
+.hero-visual {
+  position: relative;
+  height: 570px;
+}
+
+.photo-wrap {
+  position: absolute;
+  top: 52px;
+  right: -5px;
+  width: 385px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 130px 130px 35px 35px;
+  box-shadow: 0 30px 70px #0000008c;
+  transform: rotate(2deg);
+}
+
+.photo-wrap:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 50%, #0000004d);
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-phone {
+  position: absolute;
+  top: 27px;
+  left: 0;
+  z-index: 3;
+  filter: drop-shadow(0 28px 30px #00000059);
+  transform: rotate(-5deg) scale(0.9);
+}
+
+/* ---------- Floating chips and stickers ---------- */
+
+.floating-chip {
+  display: flex;
+  position: absolute;
+  z-index: 5;
+  align-items: center;
+  border: 1px solid #ffffff8c;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fffffff5;
+  font-size: 11px;
+  box-shadow: 0 14px 35px #00000038;
+  backdrop-filter: blur(8px);
+  animation: 4s ease-in-out infinite float;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.debate-chip {
+  top: 110px;
+  right: -20px;
+  gap: 5px;
+  padding: 12px 17px;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--saffron);
+  box-shadow: 0 0 0 4px #ff6a004d;
+}
+
+.points-chip {
+  bottom: 25px;
+  left: 30px;
+  gap: 10px;
+  padding: 10px 15px;
+  color: #715915;
+  background: #fff4c6;
+  animation-delay: -1.4s;
+}
+
+.points-chip span {
+  display: grid;
+}
+
+.points-chip small {
+  font-size: 7px;
+  opacity: 0.6;
+}
+
+.yes-chip {
+  right: 50px;
+  bottom: 75px;
+  gap: 8px;
+  padding: 9px 14px;
+  color: var(--green-text);
+  animation-delay: -2.1s;
+}
+
+.yes-chip span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero-sticker {
+  position: absolute;
+  z-index: 6;
+  font: 800 10px/1.2 Plus Jakarta Sans;
+  letter-spacing: 0.5px;
+  box-shadow: 4px 5px var(--saffron-shadow);
+}
+
+.sticker-one {
+  top: 2px;
+  left: 255px;
+  padding: 11px 13px;
+  color: var(--ink);
+  background: var(--saffron);
+  clip-path: polygon(7% 0, 100% 4%, 94% 100%, 0 93%);
+  transform: rotate(8deg);
+}
+
+.sticker-two {
+  display: flex;
+  top: 300px;
+  right: 4px;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 13px;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 4px 5px #06371a;
+  transform: rotate(-8deg);
+}
+
+/* ---------- Bottom ticker ---------- */
+
+.hero-ticker {
+  position: relative;
+  z-index: 4;
+  height: 76px;
+  border-top: 1px solid #ff6a0073;
+  background: var(--black-2);
+}
+
+.ticker-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.ticker-inner span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e6e6ea;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ticker-inner svg {
+  color: var(--ink);
+  background: var(--saffron);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width <= 1000px) {
+  .hero-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 54px;
+  }
+
+  .hero-visual {
+    width: 600px;
+    margin-left: -100px;
+    transform: scale(0.82);
+    transform-origin: 100%;
+  }
+}
+
+@media (width <= 760px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-top: 70px;
+  }
+
+  .hero-copy {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .hero-copy .eyebrow,
+  .hero-actions,
+  .microcopy {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+    letter-spacing: -2.6px;
+  }
+
+  .hero-copy > p {
+    font-size: 15px;
+  }
+
+  /* The collage is scaled down as one piece */
+  .hero-visual {
+    width: 590px;
+    margin: 15px calc(50% - 295px) -228px;
+    transform: scale(0.6);
+    transform-origin: top;
+  }
+
+  .hero-ticker {
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .ticker-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+  }
+
+  .ticker-inner span {
+    font-size: 9px;
+  }
+}
+
+@media (width <= 390px) {
+  .hero-actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

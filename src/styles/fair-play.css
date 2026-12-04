@@ -1,0 +1,102 @@
+/* Fair play card. */
+
+.fair-section {
+  background: #f1f4f8;
+}
+
+.fair-card {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 85px;
+  padding: 70px;
+  border: 2px solid #ff6a00b3;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 10px 12px #ff6a0038;
+}
+
+.fair-copy > p {
+  margin: 22px 0 30px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.fair-badge {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px;
+  border-radius: 14px;
+  color: #0d4f23;
+  background: #128c3e1f;
+}
+
+.fair-badge div {
+  display: grid;
+}
+
+.fair-badge b {
+  font-size: 11px;
+}
+
+.fair-badge span {
+  margin-top: 3px;
+  color: #3d6b4e;
+  font-size: 8px;
+}
+
+.fair-list {
+  display: grid;
+  gap: 5px;
+}
+
+.fair-item {
+  display: flex;
+  gap: 16px;
+  padding: 15px;
+  border-bottom: 1px solid #e9ebed;
+}
+
+.fair-item > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--green);
+}
+
+.fair-item h3 {
+  margin-bottom: 6px;
+  font: 700 13px Plus Jakarta Sans;
+}
+
+.fair-item p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width <= 1000px) {
+  .fair-card {
+    gap: 40px;
+    padding: 50px;
+  }
+}
+
+@media (width <= 760px) {
+  .fair-card {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 32px 20px;
+  }
+
+  .fair-item {
+    padding-inline: 4px;
+  }
+}

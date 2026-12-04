@@ -1,0 +1,21 @@
+---
+import Phone from './Phone.astro';
+import { leaderboard } from '../../data/content';
+---
+
+<Phone title="Leaderboard" variant="rank">
+  <div class="week-tabs"><b>This week</b><span>All time</span></div>
+  <div class="podium">
+    {
+      leaderboard.podium.map((person, i) => (
+        <div class={person.rank === 1 ? 'winner' : undefined}>
+          {person.rank === 1 && <span class="crown">♛</span>}
+          <span class={`avatar avatar-${i + 2}`}>{person.initials}</span>
+          <b>#{person.rank}</b>
+          <small>{person.name}</small>
+        </div>
+      ))
+    }
+  </div>
+  {leaderboard.rows.map((row) => <div class={`rank-row ${row.you ? 'you' : ''}`}>{row.text}</div>)}
+</Phone>

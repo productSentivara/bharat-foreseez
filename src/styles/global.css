@@ -1,0 +1,25 @@
+/*
+ * Bharat Foreseez — stylesheet entry point.
+ *
+ * Tailwind v4 provides the reset (preflight) and the `container` utility.
+ * Everything else is hand-written CSS, split by page section. Files are
+ * imported in cascade order: later files may rely on overriding earlier ones.
+ *
+ * Breakpoints used throughout: 1000px (tablet), 760px (mobile), 390px (small phones).
+ */
+@import 'tailwindcss' source('../');
+
+@import './tokens.css';
+@import './base.css';
+@import './nav.css';
+@import './hero.css';
+@import './phone.css';
+@import './how-it-works.css';
+@import './showcase.css';
+@import './topics.css';
+@import './fair-play.css';
+@import './community.css';
+@import './faq.css';
+@import './download.css';
+@import './footer.css';
+@import './motion.css';

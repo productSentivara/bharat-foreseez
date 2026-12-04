@@ -1,0 +1,491 @@
+/* Phone mockups: the device frame and every in-app screen shown on the page. */
+
+.phone {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  padding: 9px;
+  border-radius: 43px;
+  background: #17191c;
+  box-shadow:
+    inset 0 0 0 1px #41454a,
+    0 24px 50px #1a1e2333;
+}
+
+/* Camera notch */
+.phone:before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 5;
+  width: 78px;
+  height: 20px;
+  border-radius: 20px;
+  background: #17191c;
+  transform: translate(-50%);
+}
+
+.phone-screen {
+  min-height: 540px;
+  padding: 13px 14px 20px;
+  overflow: hidden;
+  border-radius: 35px;
+  color: var(--ink);
+  background: #f8f9fb;
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 7px 16px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.phone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+  font-size: 12px;
+}
+
+.mini-logo {
+  display: block;
+  width: 22px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.phone-tabs {
+  display: flex;
+  gap: 20px;
+  margin: 5px 0 12px;
+  padding: 0 3px 8px;
+  border-bottom: 1px solid #e7eaec;
+  color: #8a9399;
+  font-size: 9px;
+}
+
+.phone-tabs b {
+  position: relative;
+  color: var(--saffron-deep);
+}
+
+.phone-tabs b:after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--saffron);
+}
+
+/* ---------- Question card ---------- */
+
+.question-card {
+  padding: 19px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 28px #23263817;
+}
+
+.question-card.compact {
+  padding: 13px;
+  border-radius: 15px;
+}
+
+.question-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topic-tag {
+  padding: 4px 7px;
+  border-radius: 20px;
+  color: var(--saffron-dark);
+  background: var(--saffron-soft);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.topic-tag.coral {
+  color: var(--saffron-dark);
+  background: var(--saffron-soft);
+}
+
+.time-tag {
+  color: #8b9499;
+  font-size: 7px;
+}
+
+.question-card h3 {
+  margin: 15px 0 6px;
+  font: 700 17px/1.3 Plus Jakarta Sans;
+  letter-spacing: -0.4px;
+}
+
+.question-card.compact h3 {
+  margin-top: 11px;
+  font-size: 13px;
+}
+
+.question-card > p {
+  color: #768087;
+  font-size: 8px;
+}
+
+.vote-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 17px 0 9px;
+}
+
+.vote-buttons button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.vote-buttons button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.vote-buttons button.selected {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 0 0 2px,
+    0 5px 12px #1919281a;
+}
+
+.vote-yes {
+  color: var(--green-text);
+  background: var(--green-soft);
+}
+
+.vote-no {
+  color: #d64250;
+  background: #ffeaec;
+}
+
+/* Yes/No split bar; the width is set inline and animated on vote */
+.vote-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ff8e99;
+}
+
+.vote-track span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  background: var(--green);
+  animation: 1.5s ease-out both vote;
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes vote {
+  0% {
+    width: 0;
+  }
+}
+
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  color: #828c91;
+  font-size: 7px;
+}
+
+.question-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Added by the script after a vote */
+.vote-confirmation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 7px;
+  color: var(--saffron-dark);
+  background: var(--saffron-wash);
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  animation: 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) vote-pop;
+}
+
+@keyframes vote-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-2deg);
+  }
+}
+
+.mini-card {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 11px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px #2326380f;
+}
+
+.mini-card b {
+  font: 700 9px/1.4 Plus Jakarta Sans;
+}
+
+/* ---------- Debate screen ---------- */
+
+.debate-question {
+  margin: 7px 0 12px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--saffron-wash);
+  font: 700 13px/1.4 Plus Jakarta Sans;
+}
+
+.debate-filter {
+  display: flex;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7e9;
+  color: #8b9499;
+  font-size: 8px;
+}
+
+.debate-filter b {
+  color: var(--saffron-deep);
+}
+
+.comment-row {
+  display: flex;
+  gap: 9px;
+  padding: 12px 2px;
+  border-bottom: 1px solid #e5e7e9;
+}
+
+.comment-row b {
+  font-size: 8px;
+}
+
+.comment-row em {
+  padding: 2px 4px;
+  border-radius: 8px;
+  color: var(--green-text);
+  background: var(--green-soft);
+  font-size: 6px;
+  font-style: normal;
+}
+
+.comment-row p {
+  margin: 4px 0;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.comment-row small {
+  color: #8a9399;
+  font-size: 6px;
+}
+
+/* ---------- Points screen ---------- */
+
+.points-total {
+  display: grid;
+  margin-top: 7px;
+  padding: 20px;
+  border-radius: 17px;
+  color: #fff;
+  background: var(--black);
+}
+
+.points-total small {
+  font-size: 7px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.points-total strong {
+  color: var(--saffron);
+  font: 800 28px Plus Jakarta Sans;
+}
+
+.points-total span {
+  color: #7fe0a3;
+  font-size: 8px;
+}
+
+.streak-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 9px 0;
+}
+
+.streak-row div {
+  display: grid;
+  padding: 9px;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 4px 15px #2326380f;
+}
+
+.streak-row b {
+  color: var(--saffron-deep);
+  font-size: 14px;
+}
+
+.streak-row small {
+  color: #8a9399;
+  font-size: 6px;
+}
+
+.activity-title {
+  margin: 16px 0 4px;
+  font-size: 9px;
+}
+
+.point-row {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #e5e7e9;
+}
+
+.point-row > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+}
+
+.point-win {
+  color: var(--green-text);
+  background: var(--green-soft);
+}
+
+.point-loss {
+  color: #d64250;
+  background: #ffeaec;
+}
+
+.point-row div {
+  display: grid;
+}
+
+.point-row b {
+  font-size: 7px;
+}
+
+.point-row small {
+  color: #8a9399;
+  font-size: 6px;
+}
+
+.point-row strong {
+  color: var(--green-text);
+  font-size: 9px;
+}
+
+/* ---------- Leaderboard screen ---------- */
+
+.week-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 10px 0 22px;
+  font-size: 8px;
+}
+
+.week-tabs b {
+  color: var(--saffron-deep);
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  height: 125px;
+}
+
+.podium > div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.podium .avatar {
+  width: 42px;
+  height: 42px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 15px #1e1e3226;
+}
+
+.podium .winner {
+  align-self: flex-start;
+}
+
+.podium .winner .avatar {
+  width: 54px;
+  height: 54px;
+  border-color: #f8d873;
+}
+
+.podium b {
+  color: var(--saffron-deep);
+  font-size: 9px;
+}
+
+.podium small {
+  font-size: 7px;
+}
+
+.crown {
+  color: #d4aa24;
+  line-height: 0.7;
+}
+
+/* Rows keep their spacing from the text (white-space: pre) */
+.rank-row {
+  margin-bottom: 5px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #fff;
+  font: 700 8px/1 Inter;
+  white-space: pre;
+  box-shadow: 0 3px 12px #2326380d;
+}
+
+.rank-row.you {
+  color: var(--saffron-deep);
+  background: var(--saffron-wash);
+}

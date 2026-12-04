@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import QuestionPhone from './phones/QuestionPhone.astro';
+import friends from '../assets/foreseez-friends.webp';
+import { featuredQuestion, heroMicrocopy, heroTicker } from '../data/content';
+---
+
+<section class="hero">
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <Eyebrow light>THE SOCIAL OPINION APP</Eyebrow>
+      <h1>Your take<br />matters <em>here.</em></h1>
+      <p>Vote on what’s happening, meet people who care, and earn points and rank when you call it right.</p>
+      <div class="hero-actions">
+        <a class="button button-white" href="#download">Join the conversation <Icon name="arrow" size={18} /></a>
+        <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
+      </div>
+      <div class="microcopy">
+        {
+          heroMicrocopy.map((item, i) => (
+            <>
+              {i > 0 && <i />}
+              <span>{item}</span>
+            </>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-wrap">
+        <Image
+          src={friends}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 900px) 90vw, 480px"
+          alt="Friends enjoying a conversation around a phone"
+          loading="eager"
+        />
+      </div>
+      <div class="hero-phone">
+        <QuestionPhone />
+      </div>
+      <div class="floating-chip debate-chip"><span class="pulse"></span><b>{featuredQuestion.debating}</b> people debating</div>
+      <div class="floating-chip points-chip">
+        <Icon name="trophy" size={20} /><span><b>+120 points</b><small>Today</small></span>
+      </div>
+      <div class="floating-chip yes-chip"><span>YES</span><b>{featuredQuestion.yes}%</b></div>
+      <div class="hero-sticker sticker-one">NO CAP.<br />JUST CALLS.</div>
+      <div class="hero-sticker sticker-two"><Icon name="sparkle" size={15} /> HOT TAKE</div>
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="container ticker-inner">
+      {heroTicker.map((item) => <span><Icon name="check" size={16} />{item}</span>)}
+    </div>
+  </div>
+</section>

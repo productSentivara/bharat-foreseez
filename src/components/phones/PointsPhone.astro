@@ -1,0 +1,28 @@
+---
+import Phone from './Phone.astro';
+import Icon from '../Icon.astro';
+import { pointsHistory as p } from '../../data/content';
+---
+
+<Phone title="Points history" variant="points">
+  <div class="points-total"><small>TOTAL POINTS</small><strong>{p.total}</strong><span>{p.standing}</span></div>
+  <div class="streak-row">
+    <div><b>{p.accuracy}</b><small>Accuracy</small></div>
+    <div><b>{p.streak}</b><small>Day streak</small></div>
+  </div>
+  <h4 class="activity-title">Recent activity</h4>
+  {
+    p.activity.map((item) => (
+      <div class="point-row">
+        <span class={item.won ? 'point-win' : 'point-loss'}>
+          <Icon name={item.won ? 'check' : 'close'} size={14} />
+        </span>
+        <div>
+          <b>{item.title}</b>
+          <small>{item.meta}</small>
+        </div>
+        <strong>{item.points}</strong>
+      </div>
+    ))
+  }
+</Phone>

@@ -1,0 +1,30 @@
+/* Brand palette and shared custom properties. */
+:root {
+  /* Saffron (primary) */
+  --saffron: #ff6a00;
+  --saffron-deep: #d45500;
+  --saffron-dark: #8a3a00;
+  --saffron-shadow: #7a3300;
+  --saffron-tint: #fff4ea;
+  --saffron-soft: #ffe3cc;
+  --saffron-wash: #ffe9d6;
+
+  /* Green (secondary) */
+  --green: #128c3e;
+  --green-deep: #0d6e30;
+  --green-text: #0d7a37;
+  --green-tint: #e3f5ea;
+  --green-soft: #dff3e6;
+
+  /* Neutrals */
+  --black: #0b0b0c;
+  --black-2: #141416;
+  --ink: #14181b;
+  --muted: #57636c;
+  --line: #e0e3e7;
+  --off-white: #fafafa;
+
+  /* Pointer position, updated by src/scripts/interactions.ts for the cursor glow */
+  --mouse-x: 50vw;
+  --mouse-y: 50vh;
+}

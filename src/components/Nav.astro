@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { navLinks } from '../data/content';
+---
+
+<nav class="nav">
+  <div class="nav-inner">
+    <Logo />
+    <div class="nav-links" data-nav-links>
+      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a href="#download" class="button button-dark mobile-cta">Get the app <Icon name="arrow" size={17} /></a>
+    </div>
+    <a href="#download" class="button button-dark desktop-cta">Get the app <Icon name="arrow" size={17} /></a>
+    <button class="menu-button" aria-label="Toggle menu" aria-expanded="false" data-menu-button>
+      <Icon name="menu" size={20} />
+    </button>
+  </div>
+</nav>

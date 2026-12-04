@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import { footerLinks, site, socialLinks } from '../data/content';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container footer-top">
+    <div>
+      <Logo light />
+      <p>{site.tagline}</p>
+    </div>
+    <div class="footer-links">
+      {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+    <div class="social-links">
+      {socialLinks.map((link) => <a href={link.href} aria-label={link.label}>{link.short}</a>)}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {site.name}. All rights reserved.</span><span
+      >Foreseez is a free points-based game. No real-money gaming. 18+ only.</span
+    >
+  </div>
+</footer>

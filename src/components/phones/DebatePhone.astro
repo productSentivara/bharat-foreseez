@@ -1,0 +1,23 @@
+---
+import Phone from './Phone.astro';
+import { debateComments, featuredQuestion } from '../../data/content';
+---
+
+<Phone title="The debate" variant="debate">
+  <div class="debate-question">{featuredQuestion.title}</div>
+  <div class="debate-filter"><b>Top takes</b><span>Newest</span></div>
+  {
+    debateComments.map((comment, i) => (
+      <div class="comment-row">
+        <span class={`avatar avatar-${i + 2}`}>{comment.initials}</span>
+        <div>
+          <b>
+            {comment.name} <em>{comment.side}</em>
+          </b>
+          <p>{comment.text}</p>
+          <small>Reply · {comment.likes} likes</small>
+        </div>
+      </div>
+    ))
+  }
+</Phone>

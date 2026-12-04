@@ -1,0 +1,71 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import DebatePhone from './phones/DebatePhone.astro';
+import LeaderboardPhone from './phones/LeaderboardPhone.astro';
+import PointsPhone from './phones/PointsPhone.astro';
+import QuestionPhone from './phones/QuestionPhone.astro';
+import { feedFeatures, rankStats } from '../data/content';
+---
+
+<section class="section product-section">
+  <div class="container">
+    {/* 01 · Question feed */}
+    <div class="showcase-row">
+      <div class="phone-stage mint-stage">
+        <QuestionPhone />
+        <span class="stage-pill">Live crowd split</span>
+      </div>
+      <div class="showcase-copy">
+        <span class="feature-number">01</span>
+        <Eyebrow>QUESTION FEED</Eyebrow>
+        <h2>There’s always something worth <span>calling.</span></h2>
+        <p>
+          Fresh questions across the topics shaping your world. See where the crowd stands, then trust your own read.
+        </p>
+        <ul>
+          {feedFeatures.map((feature) => <li><Icon name="check" size={16} />{feature}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    {/* 02 · Real debates */}
+    <div class="showcase-row reverse">
+      <div class="phone-stage coral-stage">
+        <DebatePhone />
+        <span class="stage-pill">12.4k debating now</span>
+      </div>
+      <div class="showcase-copy">
+        <span class="feature-number">02</span>
+        <Eyebrow>REAL DEBATES</Eyebrow>
+        <h2>Don’t just vote.<br /><span>Say why.</span></h2>
+        <p>
+          The best takes come with a point of view. Make your case, challenge the crowd, and find people who see what
+          you see.
+        </p>
+        <a href="#download" class="inline-link">Join the conversation <Icon name="arrow" size={17} /></a>
+      </div>
+    </div>
+
+    {/* 03 · Points & leaderboards */}
+    <div class="showcase-row">
+      <div class="dual-phone-stage">
+        <div class="phone-back"><LeaderboardPhone /></div>
+        <PointsPhone />
+        <span class="stage-pill">8 day streak</span>
+      </div>
+      <div class="showcase-copy">
+        <span class="feature-number">03</span>
+        <Eyebrow>POINTS &amp; LEADERBOARDS</Eyebrow>
+        <h2>Call it right.<br /><span>Own your rank.</span></h2>
+        <p>
+          Every settled call builds your story. Track accuracy, protect your streak, and see how your instincts stack
+          up.
+        </p>
+        <div class="mini-stats">
+          {rankStats.map((stat) => <div><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

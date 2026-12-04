@@ -1,0 +1,38 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import LeaderboardPhone from './phones/LeaderboardPhone.astro';
+import { site } from '../data/content';
+---
+
+<section class="download-section" id="download">
+  <div class="download-orb"></div>
+  <div class="container download-grid">
+    <div class="download-copy">
+      <Eyebrow light>YOUR NEXT CALL IS WAITING</Eyebrow>
+      <h2>Ready to make<br />your call?</h2>
+      <p>Join India’s social opinion app. Free forever. Bragging rights included.</p>
+      <div class="store-row">
+        <a href={site.playStoreUrl} class="store-badge"
+          ><span>●</span>
+          <div><small>GET IT ON</small><b>Google Play</b></div></a
+        >
+        <a href={site.appStoreUrl} class="store-badge"
+          ><span>◆</span>
+          <div><small>Download on the</small><b>App Store</b></div></a
+        >
+        <div class="qr">
+          <div class="qr-pattern"></div>
+          <span>Scan to<br />download</span>
+        </div>
+      </div>
+    </div>
+    <div class="download-phone">
+      <LeaderboardPhone />
+      <div class="float-rank">
+        <Icon name="trophy" size={22} /><span><small>YOUR RANK</small><b>#24 this week</b></span>
+      </div>
+    </div>
+    <div class="download-sticker">PROVE<br />YOUR TAKE</div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { featuredQuestion as q } from '../data/content';
+
+// The Yes/No buttons are wired up in src/scripts/interactions.ts.
+interface Props {
+  /** Smaller version used inside the phone mockups. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class={`question-card ${compact ? 'compact' : ''} `} data-question-card>
+  <div class="question-top"><span class="topic-tag">{q.topic}</span><span class="time-tag">{q.closes}</span></div>
+  <h3>{q.title}</h3>
+  <p>{q.context}</p>
+  <div class="vote-buttons">
+    <button type="button" class="vote-yes" data-vote="yes">Yes <strong>{q.yes}%</strong></button>
+    <button type="button" class="vote-no" data-vote="no">No <strong>{100 - q.yes}%</strong></button>
+  </div>
+  <div class="vote-track"><span style={`width: ${q.yes}%;`}></span></div>
+  <div class="question-meta">
+    <span><Icon name="chat" size={15} />{q.debating} debating</span><span>{q.calls} calls</span>
+  </div>
+</div>

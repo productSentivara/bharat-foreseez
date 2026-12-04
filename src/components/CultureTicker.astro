@@ -1,0 +1,22 @@
+---
+import { cultureTicker } from '../data/content';
+
+// The copy is rendered twice so the strip can loop seamlessly.
+---
+
+<div class="culture-ticker" aria-hidden="true">
+  <div class="culture-ticker-track">
+    {
+      [0, 1].map(() => (
+        <div class="culture-ticker-copy">
+          {cultureTicker.map((item) => (
+            <>
+              <span>{item}</span>
+              <i>◆</i>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

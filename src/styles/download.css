@@ -1,0 +1,252 @@
+/* Download call to action with store badges and the leaderboard phone. */
+
+.download-section {
+  position: relative;
+  height: 630px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(125deg, var(--black) 0 68%, #111113 68%);
+}
+
+/* Dotted texture */
+.download-section:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, #fff 1px, #0000 0);
+  background-size: 30px 30px;
+  opacity: 0.08;
+}
+
+.download-orb {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6a002e, #0000 65%);
+}
+
+.download-grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 100%;
+}
+
+.download-copy h2 {
+  font: 800 58px/1.05 Plus Jakarta Sans;
+  letter-spacing: -3px;
+}
+
+.download-copy > p {
+  margin: 22px 0 28px;
+  color: #cfcfd4;
+  font-size: 14px;
+}
+
+/* ---------- Store badges and QR ---------- */
+
+.store-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.store-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #4a4a50;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--black);
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.store-badge:hover {
+  border-color: var(--saffron);
+  color: var(--ink);
+  background: var(--saffron);
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.store-badge > span {
+  font-size: 20px;
+}
+
+.store-badge div {
+  display: grid;
+}
+
+.store-badge small {
+  font-size: 6px;
+}
+
+.store-badge b {
+  font: 600 14px Inter;
+}
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+}
+
+/* Placeholder checkerboard: swap for a real QR code image before launch */
+.qr-pattern {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #fff;
+  background: repeating-conic-gradient(#fff 0 25%, var(--black) 0 50%) 50% / 10px 10px;
+}
+
+.qr span {
+  color: #cfcfd4;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+/* ---------- Phone ---------- */
+
+.download-phone {
+  position: relative;
+  place-self: end center;
+  transform: translateY(82px) rotate(5deg);
+}
+
+.download-phone .phone {
+  box-shadow: 0 30px 70px #0009;
+  transform: scale(1.05);
+}
+
+.float-rank {
+  display: flex;
+  position: absolute;
+  top: 155px;
+  left: -105px;
+  z-index: 4;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border: 3px solid var(--saffron);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 7px 8px var(--saffron-shadow);
+  transform: rotate(-5deg);
+}
+
+.float-rank span {
+  display: grid;
+}
+
+.float-rank small {
+  color: var(--saffron-deep);
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.float-rank b {
+  font-size: 11px;
+}
+
+/* Round "PROVE YOUR TAKE" badge */
+.download-sticker {
+  display: grid;
+  position: absolute;
+  top: 55px;
+  right: 3%;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--saffron);
+  font: 800 11px/1.25 Plus Jakarta Sans;
+  text-align: center;
+  box-shadow: 7px 8px var(--saffron-shadow);
+  transform: rotate(11deg);
+  animation: 12s ease-in-out infinite sticker-spin;
+}
+
+.download-sticker:before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--ink);
+  border-radius: 50%;
+}
+
+@keyframes sticker-spin {
+  50% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width <= 760px) {
+  .download-section {
+    height: 920px;
+  }
+
+  .download-grid {
+    grid-template-columns: 1fr;
+    padding-top: 75px;
+    text-align: center;
+  }
+
+  .download-copy h2 {
+    font-size: 45px;
+  }
+
+  .download-copy .eyebrow,
+  .store-row {
+    justify-content: center;
+  }
+
+  .qr {
+    display: none;
+  }
+
+  .store-badge {
+    min-width: 140px;
+  }
+
+  .download-phone {
+    align-self: end;
+    transform: translateY(110px) rotate(5deg);
+  }
+
+  .download-sticker {
+    top: 10px;
+    right: 10px;
+    width: 66px;
+    height: 66px;
+    font-size: 7px;
+  }
+}
+
+@media (width <= 390px) {
+  .store-row {
+    flex-direction: column;
+  }
+
+  .download-section {
+    height: 980px;
+  }
+
+  .download-phone {
+    transform: translateY(130px) rotate(5deg);
+  }
+}
