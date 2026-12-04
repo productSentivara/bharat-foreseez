@@ -1,6 +1,6 @@
 ---
 import Eyebrow from './Eyebrow.astro';
-import { quotes, socialMarquee, stats } from '../data/content';
+import { socialMarquee, stats, takes, takesHeading } from '../data/content';
 ---
 
 <section class="social-section" id="leaderboard">
@@ -23,19 +23,19 @@ import { quotes, socialMarquee, stats } from '../data/content';
 
     <div class="quotes-head">
       <Eyebrow>WORD ON THE FEED</Eyebrow>
-      <h2>Good calls. Better company.</h2>
+      <h2>{takesHeading}</h2>
     </div>
     <div class="quotes-grid">
       {
-        quotes.map((quote, i) => (
+        takes.map((take, i) => (
           <article class="quote-card">
             <div class="quote-mark">“</div>
-            <p>{quote.text}</p>
+            <p>{take.text}</p>
             <div class="quote-person">
-              <span class={`avatar avatar-${i + 2}`}>{quote.initial}</span>
+              <span class={`avatar avatar-${i + 2}`}>{take.icon}</span>
               <div>
-                <b>{quote.name}</b>
-                <small>{quote.note}</small>
+                <b>{take.topic}</b>
+                <small>Voted {take.side}</small>
               </div>
             </div>
           </article>

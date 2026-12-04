@@ -148,25 +148,28 @@ export const stats = [
 
 export const socialMarquee = 'BIG TAKES · SMART CALLS · ZERO BORING · ';
 
-// Sample quotes: replace with real, attributed user feedback before launch.
-export const quotes = [
+// Example takes, the kind of opinions people post in debates. They are
+// illustrative content, not user reviews, so they carry no personal names.
+export const takesHeading = 'The kind of takes you’ll find here.';
+
+export const takes = [
   {
-    text: '“Finally, an app where my cricket predictions count for something—even if it’s just bragging rights.”',
-    name: 'Aarav M.',
-    initial: 'A',
-    note: 'Sample quote · replace before launch',
+    text: '“Home conditions, in-form openers and a bowling attack that’s finally settled. 3–1 India, and I’m not even nervous.”',
+    topic: 'Cricket',
+    icon: 'C',
+    side: 'YES',
   },
   {
-    text: '“I came for the questions. Stayed because the debates are actually thoughtful.”',
-    name: 'Naina P.',
-    initial: 'N',
-    note: 'Sample quote · replace before launch',
+    text: '“Everyone’s calling a rally after the policy meeting. I think the market priced it in weeks ago. Sticking with No.”',
+    topic: 'Markets',
+    icon: '↗',
+    side: 'NO',
   },
   {
-    text: '“The leaderboard has made our group chat ten times more competitive.”',
-    name: 'Kabir S.',
-    initial: 'K',
-    note: 'Sample quote · replace before launch',
+    text: '“A big-star sequel on a festive weekend? That opening-day number is going to break records.”',
+    topic: 'Bollywood & OTT',
+    icon: '▷',
+    side: 'YES',
   },
 ];
 
