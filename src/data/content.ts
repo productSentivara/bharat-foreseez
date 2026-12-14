@@ -10,13 +10,18 @@ export const site = {
     "Bharat Foreseez is launching soon: a free social opinion app for India. Make Yes/No calls on what's happening, debate with people who care, and earn points and rank. Points only, no real money.",
   ogTitle: 'Bharat Foreseez | People’s opinions. A brighter tomorrow.',
   ogDescription: 'Coming soon. Make your call, say why, climb the ranks. Free, points only, 18+.',
-  contactEmail: 'hello@foreseez.app',
+  contactEmail: 'info@sentivara.ai',
+  /** The app is not live yet. Every "Get early access" button scrolls to the sign-up form. */
+  waitlistUrl: '#early-access',
   /**
-   * The app is not live yet. Every "Get early access" button points here.
-   * Today it opens an email to contactEmail. To use a sign-up form instead
-   * (for example a Google Form), paste that form's link here.
+   * Where the early-access form sends sign-ups. FormSubmit (formsubmit.co) emails
+   * each one to the address at the end. The very first sign-up sends an
+   * activation email to that inbox: click "Activate Form" once, and every
+   * sign-up after that arrives as an email.
    */
-  waitlistUrl: 'mailto:hello@foreseez.app?subject=Notify%20me%20when%20Bharat%20Foreseez%20launches',
+  waitlistEndpoint: 'https://formsubmit.co/ajax/info@sentivara.ai',
+  /** The same form without JavaScript (a normal page submit). */
+  waitlistFallback: 'https://formsubmit.co/info@sentivara.ai',
   waitlistLabel: 'Get early access',
   /** Status shown in badges around the page. Change to '' at launch. */
   launchStatus: 'Coming soon',
@@ -31,6 +36,7 @@ export const navLinks = [
   { label: 'Leaderboard', href: '#leaderboard' },
   { label: 'Fair play', href: '#fair-play' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 /** Scrolling strip under the nav. */
@@ -225,7 +231,7 @@ export const footerLinks = [
   { label: 'Fair play', href: '#fair-play' },
   { label: 'Privacy', href: '#' },
   { label: 'Terms', href: '#' },
-  { label: 'Contact', href: '#' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 // Replace '#' with the real profile URLs.

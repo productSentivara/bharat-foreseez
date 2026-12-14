@@ -310,3 +310,169 @@
     min-width: 0;
   }
 }
+
+/* ---------- Early-access form ---------- */
+
+.early-form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.early-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.early-field {
+  display: grid;
+  gap: 6px;
+}
+
+.early-field span {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.early-field em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.early-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.early-field input:focus-visible {
+  border-color: var(--black);
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.early-field input:user-invalid {
+  border-color: var(--black);
+}
+
+.early-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.early-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--black);
+}
+
+.early-check input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.early-form .button-ink {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.early-form .button-ink:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.early-form .button-ink[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+
+.early-status {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.early-status.is-error {
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* Spam trap: kept off screen, not display:none, so bots still fill it */
+.early-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Shown in place of the form once someone has signed up */
+.early-thanks {
+  max-width: 560px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.early-thanks b {
+  display: block;
+  margin-bottom: 6px;
+  font: 800 22px/1.2 Plus Jakarta Sans;
+}
+
+.early-thanks p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.early-contact {
+  margin-top: 22px;
+  color: #ffffffd9;
+  font-size: 15px;
+}
+
+.early-contact a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.early-contact a:hover {
+  color: var(--gold);
+}
+
+.early-contact a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (width <= 760px) {
+  .early-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

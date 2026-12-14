@@ -15,10 +15,52 @@ import { site } from '../data/content';
       <Eyebrow light>LAUNCHING SOON</Eyebrow>
       <h2>Be first to<br />make the <span>call.</span></h2>
       <p>Bharat Foreseez isn’t live yet. Get early access and we’ll tell you the day it launches. Free forever.</p>
-      <div class="early-row">
-        <a class="button button-ink" href={site.waitlistUrl}>{site.waitlistLabel} <Icon name="arrow" size={18} /></a>
-        <span class="early-note">Or write to us at <b>{site.contactEmail}</b></span>
-      </div>
+      <form
+        class="early-form"
+        action={site.waitlistFallback}
+        method="POST"
+        data-waitlist-form
+        data-endpoint={site.waitlistEndpoint}
+      >
+        <input type="hidden" name="_subject" value="New early-access sign-up: Bharat Foreseez" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://bharatforeseez.com/?joined=1#early-access" />
+        <!-- Spam trap: people never see or fill this field, bots do. -->
+        <input type="text" name="_honey" class="early-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="early-fields">
+          <label class="early-field">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80" />
+          </label>
+          <label class="early-field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required maxlength="120" />
+          </label>
+          <label class="early-field">
+            <span>Phone <em>(optional)</em></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" />
+          </label>
+          <label class="early-field">
+            <span>City <em>(optional)</em></span>
+            <input type="text" name="city" autocomplete="address-level2" maxlength="60" />
+          </label>
+        </div>
+        <label class="early-check">
+          <input type="checkbox" name="age_18_plus" value="Yes" required />
+          <span>I’m 18 or older and happy to get an email when the app launches.</span>
+        </label>
+        <div class="early-row">
+          <button type="submit" class="button button-ink" data-waitlist-submit>
+            {site.waitlistLabel} <Icon name="arrow" size={18} />
+          </button>
+          <p class="early-status" role="status" aria-live="polite" data-waitlist-status></p>
+        </div>
+      </form>
+      <p class="early-contact" id="contact">
+        Contact us: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      </p>
       <div class="store-row">
         <div class="store-badge is-soon" aria-label="Google Play, coming soon">
           <span>●</span>
