@@ -1,22 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import Eyebrow from './Eyebrow.astro';
 import Icon from './Icon.astro';
-import QuestionPhone from './phones/QuestionPhone.astro';
+import QuestionCard from './QuestionCard.astro';
 import friends from '../assets/foreseez-friends.webp';
-import { featuredQuestion, heroMicrocopy, heroTicker } from '../data/content';
+import { heroMicrocopy, heroTicker, site } from '../data/content';
 ---
 
 <section class="hero">
-  <div class="orb orb-one"></div>
-  <div class="orb orb-two"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <Eyebrow light>THE SOCIAL OPINION APP</Eyebrow>
-      <h1>Your take<br />matters <em>here.</em></h1>
-      <p>Vote on what’s happening, meet people who care, and earn points and rank when you call it right.</p>
+      <div class="hero-status"><span class="pulse"></span>{site.launchStatus} · India’s social opinion app</div>
+      <h1>Your take<br />matters <span>here.</span></h1>
+      <p>Soon you’ll vote on what’s happening, meet people who care, and earn points and rank when your call is right. Get in early.</p>
       <div class="hero-actions">
-        <a class="button button-white" href="#download">Join the conversation <Icon name="arrow" size={18} /></a>
+        <a class="button button-red" href={site.waitlistUrl}>{site.waitlistLabel} <Icon name="arrow" size={18} /></a>
         <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
       </div>
       <div class="microcopy">
@@ -32,25 +29,20 @@ import { featuredQuestion, heroMicrocopy, heroTicker } from '../data/content';
     </div>
 
     <div class="hero-visual">
-      <div class="photo-wrap">
+      <div class="hero-arch">
         <Image
           src={friends}
           widths={[480, 720, 960]}
-          sizes="(max-width: 900px) 90vw, 480px"
+          sizes="(max-width: 760px) 80vw, 440px"
           alt="Friends enjoying a conversation around a phone"
           loading="eager"
         />
       </div>
-      <div class="hero-phone">
-        <QuestionPhone />
+      <div class="hero-card">
+        <span class="hero-card-label">Sneak peek. Try a call</span>
+        <QuestionCard showMeta={false} />
       </div>
-      <div class="floating-chip debate-chip"><span class="pulse"></span><b>{featuredQuestion.debating}</b> people debating</div>
-      <div class="floating-chip points-chip">
-        <Icon name="trophy" size={20} /><span><b>+120 points</b><small>Today</small></span>
-      </div>
-      <div class="floating-chip yes-chip"><span>YES</span><b>{featuredQuestion.yes}%</b></div>
-      <div class="hero-sticker sticker-one">NO CAP.<br />JUST CALLS.</div>
-      <div class="hero-sticker sticker-two"><Icon name="sparkle" size={15} /> HOT TAKE</div>
+      <div class="hero-chip"><b>Launching</b> soon on Android &amp; iOS</div>
     </div>
   </div>
 

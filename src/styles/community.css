@@ -1,32 +1,30 @@
-/* Community section (#leaderboard): marquee, stats band and sample quotes. */
+/* Community section (#leaderboard): marquee, stats band and example takes. */
 
 .social-section {
-  padding: 0 0 110px;
+  padding: 0 0 120px;
+  overflow: hidden;
   color: #fff;
   background: var(--black);
 }
 
-/* Outlined text scrolling across a slightly tilted band */
+/* Outlined text scrolling across a band */
 .social-marquee {
   display: flex;
   align-items: center;
-  height: 86px;
+  height: 96px;
   overflow: hidden;
-  border-top: 1px solid #ffffff29;
-  border-bottom: 1px solid #ffffff29;
+  border-bottom: 1px solid #ffffff1f;
   color: #0000;
-  background: #121214;
-  font: 800 48px Plus Jakarta Sans;
-  letter-spacing: -2px;
+  font: 800 56px Plus Jakarta Sans;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  -webkit-text-stroke: 1px #ffffff80;
-  transform: rotate(-1.5deg) scale(1.02);
+  -webkit-text-stroke: 1px #ffffff59;
 }
 
 .social-marquee span {
   display: inline-block;
   padding-right: 15px;
-  animation: 18s linear infinite social-scroll;
+  animation: 22s linear infinite social-scroll;
 }
 
 @keyframes social-scroll {
@@ -38,165 +36,189 @@
 /* ---------- Stats ---------- */
 
 .stats-band {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: 180px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 80px 0 0;
 }
 
 .stats-band div {
   display: grid;
-  text-align: center;
+  gap: 10px;
+  padding: 0 28px;
+  border-left: 1px solid #ffffff26;
+}
+
+.stats-band div:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
 .stats-band strong {
-  color: var(--saffron);
-  font: 800 42px Plus Jakarta Sans;
-  text-shadow: 3px 3px #7a33008c;
+  color: var(--red-bright);
+  font: 800 clamp(56px, 7vw, 96px)/0.95 Plus Jakarta Sans;
+  letter-spacing: -0.05em;
+}
+
+.stats-band div:nth-child(2) strong {
+  color: #fff;
+}
+
+.stats-band div:nth-child(3) strong {
+  color: var(--gold);
 }
 
 .stats-band span {
-  margin-top: 6px;
   color: #cfcfd4;
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-}
-
-/* Vertical dividers */
-.stats-band i {
-  width: 1px;
-  height: 50px;
-  background: #fff3;
 }
 
 .placeholder-note {
   display: block;
-  margin-top: -25px;
-  color: #ffffff59;
-  font-size: 7px;
-  text-align: center;
+  margin-top: 22px;
+  color: #ffffff66;
+  font-size: 11px;
 }
 
-/* ---------- Quotes ---------- */
+/* ---------- Example takes ---------- */
 
-.quotes-head {
-  margin: 80px 0 40px;
-  text-align: center;
+.takes-head {
+  max-width: 640px;
+  margin: 110px 0 44px;
 }
 
-.quotes-head .eyebrow {
-  justify-content: center;
-  color: #fff;
-}
-
-.quotes-head h2 {
-  font: 800 42px Plus Jakarta Sans;
-  letter-spacing: -2px;
-}
-
-.quotes-grid {
+.takes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 18px;
 }
 
 /* Transitions for the cards are defined with the reveal effect in motion.css */
-.quote-card {
+.take-card {
   display: flex;
   flex-direction: column;
-  min-height: 245px;
-  padding: 28px;
-  border: 1px solid #ffffff1f;
-  border-radius: 22px;
-  background: #ffffff1a;
+  min-height: 270px;
+  padding: 26px;
+  border-radius: 24px;
+  color: var(--ink);
+  background: #fff;
 }
 
-.quote-card:hover {
-  border-color: var(--saffron);
-  box-shadow: 7px 9px #ff6a0029;
-  transform: translateY(-7px) rotate(-1deg);
+.take-card:hover {
+  box-shadow: 0 8px 0 var(--red);
+  transform: translateY(-6px);
 }
 
-.quote-card:nth-child(2) {
-  background: #128c3e33;
-  transform: rotate(1.5deg);
-}
-
-.quote-card:nth-child(2):hover {
-  transform: translateY(-7px) rotate(-1deg);
-}
-
-.quote-mark {
-  color: var(--saffron);
-  font: 800 40px/1 Georgia;
-}
-
-.quote-card > p {
-  flex: 1;
-  font: 600 14px/1.7 Plus Jakarta Sans;
-}
-
-.quote-person {
+.take-top {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
 }
 
-.quote-person div {
-  display: grid;
+.take-topic {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
-.quote-person b {
-  font-size: 10px;
+.take-side {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.quote-person small {
-  margin-top: 3px;
-  color: #b4b4bc;
-  font-size: 7px;
+.side-yes {
+  color: var(--yes);
+  background: var(--yes-wash);
+}
+
+.side-no {
+  color: var(--no);
+  background: var(--no-wash);
+}
+
+.take-card > p {
+  flex: 1;
+  margin: 22px 0;
+  font: 700 19px/1.45 Plus Jakarta Sans;
+  letter-spacing: -0.015em;
+}
+
+.take-card > small {
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  color: #8a9399;
+  font-size: 11px;
+}
+
+.takes-note {
+  display: block;
+  margin-top: 18px;
+  color: #ffffff66;
+  font-size: 11px;
 }
 
 /* ---------- Responsive ---------- */
 
+@media (width <= 1000px) {
+  .takes-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .take-card {
+    min-height: 0;
+  }
+}
+
 @media (width <= 760px) {
+  .social-section {
+    padding-bottom: 90px;
+  }
+
   .social-marquee {
-    height: 65px;
-    font-size: 34px;
-  }
-
-  .stats-band {
-    display: grid;
-    gap: 35px;
-    height: auto;
-    padding: 65px 0 30px;
-  }
-
-  .stats-band i {
-    display: none;
-  }
-
-  .stats-band strong {
+    height: 70px;
     font-size: 38px;
   }
 
-  .placeholder-note {
-    margin-top: 0;
-  }
-
-  .quotes-head {
-    margin-top: 65px;
-  }
-
-  .quotes-head h2 {
-    font-size: 34px;
-  }
-
-  .quotes-grid {
+  .stats-band {
     grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 60px;
   }
 
-  .quote-card {
-    min-height: 210px;
+  .stats-band div {
+    padding: 28px 0 0;
+    border-top: 1px solid #ffffff26;
+    border-left: 0;
   }
+
+  .stats-band div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .stats-band strong {
+    font-size: 64px;
+  }
+
+  .takes-head {
+    margin-top: 84px;
+  }
+
+  .take-card > p {
+    font-size: 17px;
+  }
+}
+
+/* The red heading highlight needs the brighter red on this dark section */
+.takes-head h2 span {
+  color: var(--red-bright);
 }

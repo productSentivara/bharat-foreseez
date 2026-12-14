@@ -1,86 +1,130 @@
-/* Download call to action with store badges and the leaderboard phone. */
+/* Download call to action: a red block with the leaderboard phone rising from a dark arch. */
 
 .download-section {
   position: relative;
-  height: 630px;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(125deg, var(--black) 0 68%, #111113 68%);
+  background: var(--red);
 }
 
-/* Dotted texture */
+/* Sunrise rings */
 .download-section:before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, #fff 1px, #0000 0);
-  background-size: 30px 30px;
-  opacity: 0.08;
-}
-
-.download-orb {
-  position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 700px;
-  height: 700px;
+  bottom: -500px;
+  right: -200px;
+  width: 1100px;
+  height: 1100px;
   border-radius: 50%;
-  background: radial-gradient(circle, #ff6a002e, #0000 65%);
+  background: repeating-radial-gradient(circle, #0000 0 60px, #14181b1f 60px 61px);
+  mask-image: radial-gradient(closest-side, #000 40%, #0000);
+  pointer-events: none;
 }
 
 .download-grid {
   display: grid;
   position: relative;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  height: 100%;
+  gap: 40px;
+  min-height: 640px;
+}
+
+.download-copy {
+  padding: 90px 0;
+}
+
+.download-copy .eyebrow {
+  color: #fff;
+}
+
+.download-copy .brand-bars u {
+  background: #fff;
+}
+
+.download-copy .brand-bars u + u {
+  background: var(--red-dark);
 }
 
 .download-copy h2 {
-  font: 800 58px/1.05 Plus Jakarta Sans;
-  letter-spacing: -3px;
+  font-size: clamp(48px, 6vw, 84px);
+}
+
+.download-copy h2 span {
+  color: var(--black);
 }
 
 .download-copy > p {
-  margin: 22px 0 28px;
-  color: #cfcfd4;
-  font-size: 14px;
+  max-width: 420px;
+  margin: 24px 0 34px;
+  color: #ffffffd9;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-/* ---------- Store badges and QR ---------- */
+/* ---------- Early access and store badges ---------- */
+
+/* Old #download links still land here */
+.anchor-alias {
+  position: absolute;
+  top: 0;
+}
+
+.early-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.button-ink {
+  min-height: 58px;
+  padding: 0 28px;
+  color: #fff;
+  background: var(--black);
+  font-size: 15px;
+  box-shadow: 0 5px 0 #0000004d;
+}
+
+.button-ink:hover {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 7px 0 var(--black);
+}
+
+.early-note {
+  color: #ffffffd9;
+  font-size: 13px;
+}
+
+.early-note b {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 
 .store-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
+  margin-top: 34px;
 }
 
+/* Not links yet: dashed outline, no hover */
 .store-badge {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 150px;
-  height: 50px;
-  padding: 0 14px;
-  border: 1px solid #4a4a50;
-  border-radius: 10px;
+  min-width: 170px;
+  height: 52px;
+  padding: 0 16px;
+  border: 1.5px dashed #ffffff99;
+  border-radius: 14px;
   color: #fff;
-  background: var(--black);
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s;
-}
-
-.store-badge:hover {
-  border-color: var(--saffron);
-  color: var(--ink);
-  background: var(--saffron);
-  transform: translateY(-4px) rotate(-1deg);
 }
 
 .store-badge > span {
-  font-size: 20px;
+  font-size: 18px;
+  opacity: 0.7;
 }
 
 .store-badge div {
@@ -88,62 +132,76 @@
 }
 
 .store-badge small {
-  font-size: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
 }
 
 .store-badge b {
-  font: 600 14px Inter;
+  font: 600 15px Inter;
 }
 
-.qr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: 6px;
+/* ---------- Visual ---------- */
+
+.download-visual {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: 400px;
+  height: 560px;
 }
 
-/* Placeholder checkerboard: swap for a real QR code image before launch */
-.qr-pattern {
-  width: 48px;
-  height: 48px;
-  border: 5px solid #fff;
-  background: repeating-conic-gradient(#fff 0 25%, var(--black) 0 50%) 50% / 10px 10px;
+/* Dark arch the phone rises out of */
+.download-arch {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 480px;
+  border-radius: 200px 200px 0 0;
+  background: var(--black);
 }
 
-.qr span {
-  color: #cfcfd4;
-  font-size: 7px;
-  line-height: 1.5;
+.download-arch:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #ffffff8c;
+  border-bottom: 0;
+  border-radius: inherit;
+  transform: translate(16px, -16px);
 }
-
-/* ---------- Phone ---------- */
 
 .download-phone {
-  position: relative;
-  place-self: end center;
-  transform: translateY(82px) rotate(5deg);
+  position: absolute;
+  bottom: -110px;
+  left: 50%;
+  transform: translateX(-50%) rotate(4deg);
 }
 
 .download-phone .phone {
   box-shadow: 0 30px 70px #0009;
-  transform: scale(1.05);
 }
 
 .float-rank {
   display: flex;
   position: absolute;
-  top: 155px;
-  left: -105px;
+  top: 200px;
+  left: -70px;
   z-index: 4;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   padding: 13px 18px;
-  border: 3px solid var(--saffron);
   border-radius: 16px;
   color: var(--ink);
   background: #fff;
-  box-shadow: 7px 8px var(--saffron-shadow);
+  box-shadow: 0 6px 0 var(--black);
   transform: rotate(-5deg);
+}
+
+.float-rank svg {
+  color: var(--red-deep);
 }
 
 .float-rank span {
@@ -151,30 +209,33 @@
 }
 
 .float-rank small {
-  color: var(--saffron-deep);
-  font-size: 6px;
+  color: var(--red-deep);
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 1px;
 }
 
 .float-rank b {
-  font-size: 11px;
+  max-width: 150px;
+  font-size: 14px;
+  line-height: 1.25;
 }
 
 /* Round "PROVE YOUR TAKE" badge */
 .download-sticker {
   display: grid;
   position: absolute;
-  top: 55px;
-  right: 3%;
+  top: 10px;
+  right: -30px;
+  z-index: 4;
   place-items: center;
-  width: 112px;
-  height: 112px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
-  color: var(--ink);
-  background: var(--saffron);
-  font: 800 11px/1.25 Plus Jakarta Sans;
+  color: var(--red-bright);
+  background: var(--black);
+  font: 800 15px/1.1 Plus Jakarta Sans;
   text-align: center;
-  box-shadow: 7px 8px var(--saffron-shadow);
   transform: rotate(11deg);
   animation: 12s ease-in-out infinite sticker-spin;
 }
@@ -183,7 +244,7 @@
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px dashed var(--ink);
+  border: 1px dashed var(--red-bright);
   border-radius: 50%;
 }
 
@@ -195,58 +256,57 @@
 
 /* ---------- Responsive ---------- */
 
-@media (width <= 760px) {
-  .download-section {
-    height: 920px;
-  }
-
+@media (width <= 1000px) {
   .download-grid {
     grid-template-columns: 1fr;
-    padding-top: 75px;
-    text-align: center;
+    gap: 0;
+  }
+
+  .download-copy {
+    padding: 84px 0 40px;
+  }
+}
+
+@media (width <= 760px) {
+  .download-copy {
+    padding-top: 72px;
   }
 
   .download-copy h2 {
-    font-size: 45px;
+    font-size: 46px;
   }
 
-  .download-copy .eyebrow,
-  .store-row {
-    justify-content: center;
+  .download-copy > p {
+    font-size: 16px;
   }
 
-  .qr {
-    display: none;
+  .download-visual {
+    width: min(330px, 86vw);
+    height: 500px;
   }
 
-  .store-badge {
-    min-width: 140px;
+  .download-arch {
+    height: 420px;
+    border-radius: 170px 170px 0 0;
   }
 
-  .download-phone {
-    align-self: end;
-    transform: translateY(110px) rotate(5deg);
+  .float-rank {
+    top: 150px;
+    left: -12px;
   }
 
   .download-sticker {
-    top: 10px;
-    right: 10px;
-    width: 66px;
-    height: 66px;
-    font-size: 7px;
+    top: 0;
+    right: -8px;
+    width: 84px;
+    height: 84px;
+    font-size: 12px;
   }
 }
 
 @media (width <= 390px) {
-  .store-row {
-    flex-direction: column;
-  }
-
-  .download-section {
-    height: 980px;
-  }
-
-  .download-phone {
-    transform: translateY(130px) rotate(5deg);
+  .store-badge {
+    flex: 1;
+    min-width: 0;
   }
 }

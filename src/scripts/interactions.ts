@@ -16,7 +16,7 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12 },
 );
 document
-  .querySelectorAll('.section, .showcase-row, .quote-card, .fair-card')
+  .querySelectorAll('.section, .bento-tile, .take-card, .fair-card')
   .forEach((element) => revealObserver.observe(element));
 
 // Mobile menu.
@@ -71,7 +71,7 @@ document.querySelectorAll<HTMLElement>('[data-question-card]').forEach((card) =>
     if (!card.querySelector('.vote-confirmation')) {
       const confirmation = document.createElement('div');
       confirmation.className = 'vote-confirmation';
-      confirmation.innerHTML = `${sparkle} CALL LOCKED. MAIN CHARACTER ENERGY.`;
+      confirmation.innerHTML = `${sparkle} NICE CALL. GET EARLY ACCESS TO MAKE IT COUNT.`;
       card.append(confirmation);
     }
   };

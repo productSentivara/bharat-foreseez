@@ -7,11 +7,20 @@ export const site = {
   tagline: 'People’s opinions. A brighter tomorrow.',
   title: 'Bharat Foreseez | People’s opinions. A brighter tomorrow.',
   description:
-    "Bharat Foreseez is a free social opinion app for India. Make Yes/No calls on what's happening, debate with people who care, and earn points and rank. Points only, no real money.",
+    "Bharat Foreseez is launching soon: a free social opinion app for India. Make Yes/No calls on what's happening, debate with people who care, and earn points and rank. Points only, no real money.",
   ogTitle: 'Bharat Foreseez | People’s opinions. A brighter tomorrow.',
-  ogDescription: 'Your take matters here. Make the call, back your take, climb the ranks. Free, points only, 18+.',
+  ogDescription: 'Coming soon. Make your call, say why, climb the ranks. Free, points only, 18+.',
   contactEmail: 'hello@foreseez.app',
-  // Replace with the real store listings before launch.
+  /**
+   * The app is not live yet. Every "Get early access" button points here.
+   * Today it opens an email to contactEmail. To use a sign-up form instead
+   * (for example a Google Form), paste that form's link here.
+   */
+  waitlistUrl: 'mailto:hello@foreseez.app?subject=Notify%20me%20when%20Bharat%20Foreseez%20launches',
+  waitlistLabel: 'Get early access',
+  /** Status shown in badges around the page. Change to '' at launch. */
+  launchStatus: 'Coming soon',
+  // Fill in when the app is in the stores.
   playStoreUrl: '#',
   appStoreUrl: '#',
 };
@@ -26,17 +35,17 @@ export const navLinks = [
 
 /** Scrolling strip under the nav. */
 export const cultureTicker = [
-  'CALL IT',
-  'BACK YOUR TAKE',
+  'COMING SOON',
+  'MAKE YOUR CALL',
+  'SAY WHY',
   'CLIMB THE RANKS',
-  'NO CASH. JUST CLOUT.',
   'SABKI RAAY, EK JAGAH',
 ];
 
 /** Dark strip at the bottom of the hero. */
 export const heroTicker = ['Free forever', 'No money involved', 'Points, not payouts', 'Official sources'];
 
-export const heroMicrocopy = ['Free to join', '18+ community', 'Points only'];
+export const heroMicrocopy = ['Free to join', '18+ only', 'Points only'];
 
 /** The sample question shown on the hero and feed phones. */
 export const featuredQuestion = {
@@ -53,14 +62,14 @@ export const secondaryQuestion = { topic: 'TECH', title: 'Will AI phones lead sa
 
 export const steps = [
   { title: 'Pick your world', text: 'From cricket to culture, follow the topics you actually care about.' },
-  { title: 'Make your call', text: 'Tap Yes or No on a live question. Simple, quick, and completely free.' },
-  { title: 'Back your take', text: 'Share why you think so, find your people, and join a lively debate.' },
-  { title: 'Climb the ranks', text: 'Official results settle the call. Build points, accuracy, and your rank.' },
+  { title: 'Make your call', text: 'Tap Yes or No on a question. Simple, quick, and completely free.' },
+  { title: 'Say why', text: 'Share your take, find your people, and join a lively debate.' },
+  { title: 'Climb the ranks', text: 'Official results decide each call. Build points, accuracy, and your rank.' },
 ];
 
 export const feedFeatures = [
   'Live Yes/No crowd split',
-  'Clear close time and resolution rules',
+  'Clear close time and result rules',
   'A feed tuned to your interests',
 ];
 
@@ -109,9 +118,9 @@ export const pointsHistory = {
   accuracy: '72%',
   streak: '8',
   activity: [
-    { title: 'Series call settled', meta: 'Today · Won', points: '+120', won: true },
-    { title: 'Market call settled', meta: 'Today · Won', points: '+80', won: true },
-    { title: 'Tech call settled', meta: 'Today · Missed', points: '−20', won: false },
+    { title: 'Series call result', meta: 'Today · Right', points: '+120', won: true },
+    { title: 'Market call result', meta: 'Today · Right', points: '+80', won: true },
+    { title: 'Tech call result', meta: 'Today · Missed', points: '−20', won: false },
   ],
 };
 
@@ -134,23 +143,24 @@ export const topics = [
 
 export const fairPlay = [
   { title: 'Rules before the call', text: 'Every question states exactly how and when it will be resolved.' },
-  { title: 'Evidence you can open', text: 'Settled results include a direct link to the official source.' },
-  { title: 'Cancelled means void', text: 'If an event is cancelled, the question is voided and all points are refunded.' },
+  { title: 'Evidence you can open', text: 'Every result includes a direct link to the official source.' },
+  { title: 'Cancelled means points returned', text: 'If an event is cancelled, the question closes and everyone gets their points back.' },
   { title: 'Skill, opinion, community', text: 'Foreseez is a free game of skill and opinion—not a money game.' },
 ];
 
-// Placeholder numbers: the page marks them as illustrative.
+// Facts about the app, shown large in the community section.
 export const stats = [
-  { value: '12.4k', label: 'debating now*' },
-  { value: '2.1M', label: 'points earned today*' },
-  { value: '840', label: 'questions settled*' },
+  { value: '₹0', label: 'To join and play' },
+  { value: '8', label: 'Topics to follow' },
+  { value: '18+', label: 'Only, always' },
 ];
 
 export const socialMarquee = 'BIG TAKES · SMART CALLS · ZERO BORING · ';
 
 // Example takes, the kind of opinions people post in debates. They are
 // illustrative content, not user reviews, so they carry no personal names.
-export const takesHeading = 'The kind of takes you’ll find here.';
+export const takesHeading = { title: 'The kind of takes', highlight: 'you’ll find here.' };
+export const takesNote = 'Examples for illustration. Not real user posts.';
 
 export const takes = [
   {
@@ -175,14 +185,19 @@ export const takes = [
 
 export const faqs = [
   {
+    question: 'When does the app launch?',
+    answer:
+      'Soon. We’re putting the finishing touches on the app. Tap “Get early access” and we’ll let you know the day it goes live.',
+  },
+  {
     question: 'Is Foreseez free?',
     answer:
-      'Yes. Foreseez is completely free to join and play. There are no deposits, entry fees, or paid features required to make calls.',
+      'Yes. Foreseez is completely free to join and play. There are no deposits, entry fees, or paid features.',
   },
   {
     question: 'Is this betting?',
     answer:
-      'No. Foreseez is a social opinion game. You make Yes or No calls for points only—there is no wagering and no real money involved.',
+      'No. Foreseez is a social opinion game. You play for points only, and no real money is involved.',
   },
   {
     question: 'Do points have cash value?',
@@ -190,9 +205,9 @@ export const faqs = [
       'No. Points are only used to track your accuracy, streaks, and leaderboard rank. They cannot be bought, sold, transferred, or withdrawn.',
   },
   {
-    question: 'How are questions settled?',
+    question: 'How are results decided?',
     answer:
-      'Every question includes a clear rule and named official source. Once the outcome is confirmed, we settle the question and link the evidence.',
+      'Every question includes a clear rule and a named official source. Once the outcome is confirmed, we post the result and link the evidence.',
   },
   {
     question: 'Who can play?',
@@ -201,7 +216,7 @@ export const faqs = [
   },
   {
     question: 'How do I climb the leaderboard?',
-    answer: 'Make accurate calls, build streaks, and earn points when questions settle. Consistency beats guesswork.',
+    answer: 'Make accurate calls, build streaks, and earn points when results come in. Consistency beats guesswork.',
   },
 ];
 

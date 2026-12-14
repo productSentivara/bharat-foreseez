@@ -1,231 +1,241 @@
-/* Product showcase: three alternating rows of phone "stage" + copy. */
+/* Product showcase: three feature tiles with the app screens rising out of them. */
 
 .product-section {
-  padding-bottom: 60px;
+  padding-top: 40px;
+  background: var(--off-white);
 }
 
-.showcase-row {
+.bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 110px;
-  min-height: 670px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.showcase-row.reverse .phone-stage {
-  order: 2;
-}
-
-.showcase-row.reverse .showcase-copy {
-  order: 1;
-  padding-left: 45px;
-}
-
-/* ---------- Phone stages ---------- */
-
-.phone-stage,
-.dual-phone-stage {
-  display: grid;
+.bento-tile {
   position: relative;
-  place-items: center;
-  width: 500px;
-  height: 560px;
-  border-radius: 55px;
+  height: 660px;
+  padding: 34px 32px;
+  overflow: hidden;
+  border-radius: 32px;
+  isolation: isolate;
 }
 
-.mint-stage {
-  background: var(--green-soft);
+.tile-copy {
+  position: relative;
+  z-index: 3;
 }
 
-.coral-stage {
-  background: var(--saffron-wash);
-}
-
-.dual-phone-stage {
-  background: var(--saffron-wash);
-}
-
-.phone-stage .phone {
-  transform: rotate(-4deg) scale(0.88);
-}
-
-.coral-stage .phone {
-  transform: rotate(4deg) scale(0.88);
-}
-
-.dual-phone-stage > .phone {
-  transform: translate(-55px) rotate(-3deg) scale(0.82);
-}
-
-/* The leaderboard phone peeking out behind the points phone */
-.phone-back {
-  position: absolute;
-  top: 35px;
-  right: 10px;
-  opacity: 0.94;
-  transform: rotate(8deg) scale(0.78);
-}
-
-.stage-pill {
-  position: absolute;
-  top: 92px;
-  right: 22px;
-  z-index: 4;
-  padding: 11px 16px;
-  border: 2px solid var(--saffron);
+.tile-num {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 12px;
   border-radius: 999px;
-  color: var(--ink);
-  background: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  box-shadow: 5px 6px #ff6a0038;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
 }
 
-.coral-stage .stage-pill {
-  inset: auto auto 100px 20px;
+.tile-copy h3 {
+  font: 800 30px/1.08 Plus Jakarta Sans;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.dual-phone-stage .stage-pill {
-  top: auto;
-  right: 12px;
-  bottom: 85px;
-  color: #7d631d;
-  background: #fff3c2;
-}
-
-/* ---------- Copy ---------- */
-
-.feature-number {
-  float: right;
-  color: var(--saffron);
-  font: 800 54px/1 Plus Jakarta Sans;
-  text-shadow: 3px 3px #ff6a0026;
-}
-
-.showcase-copy .eyebrow {
-  padding-top: 8px;
-}
-
-.showcase-copy > p {
-  max-width: 450px;
-  margin: 23px 0;
-  color: var(--muted);
+.tile-copy p {
+  margin-top: 14px;
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.6;
 }
 
-.showcase-copy ul {
+.tile-copy ul {
   display: grid;
-  gap: 13px;
-  margin: 25px 0 0;
+  gap: 8px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.showcase-copy li {
+.tile-copy li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #364047;
-  font-size: 12px;
+  gap: 9px;
+  font-size: 13px;
   font-weight: 600;
 }
 
-.showcase-copy li svg {
-  padding: 2px;
+.tile-copy li svg {
+  box-sizing: content-box;
+  padding: 3px;
   border-radius: 50%;
-  color: var(--green-text);
-  background: var(--green-soft);
+  color: #fff;
+  background: var(--red);
+}
+
+/* The phone sits low in the tile and lifts on hover */
+.tile-phone {
+  position: absolute;
+  bottom: -210px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bento-tile:hover .tile-phone {
+  transform: translate(-50%, -16px);
+}
+
+/* Big decorative ring behind each phone */
+.bento-tile:after {
+  content: '';
+  position: absolute;
+  bottom: -260px;
+  left: 50%;
+  z-index: 1;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+/* 01: light red */
+.tile-feed {
+  border: 1px solid var(--red-soft);
+  background: var(--red-tint);
+}
+
+.tile-feed .tile-num {
+  color: var(--red-dark);
+  background: var(--red-soft);
+}
+
+.tile-feed:after {
+  background: radial-gradient(closest-side, #d4000026, #0000);
+}
+
+/* 02: dark */
+.tile-debate {
+  color: #fff;
+  background: var(--black);
+}
+
+.tile-debate .tile-num {
+  color: #fff;
+  background: var(--red);
+}
+
+.tile-debate .tile-copy p {
+  color: #ffffffb3;
+}
+
+.tile-debate:after {
+  background: repeating-radial-gradient(circle, #0000 0 38px, #d4000033 38px 39px);
+  mask-image: radial-gradient(closest-side, #000 40%, #0000);
+}
+
+/* 03: red */
+.tile-rank {
+  color: #fff;
+  background: var(--red);
+}
+
+.tile-rank .tile-num {
+  color: var(--red-dark);
+  background: #fff;
+}
+
+.tile-rank:after {
+  background: radial-gradient(closest-side, #ffffff2e, #0000);
 }
 
 .mini-stats {
   display: flex;
-  gap: 30px;
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  gap: 26px;
+  margin-top: 20px;
 }
 
 .mini-stats div {
   display: grid;
+  gap: 2px;
 }
 
 .mini-stats strong {
-  font: 800 20px Plus Jakarta Sans;
-  text-decoration: underline;
-  text-decoration-color: var(--saffron);
-  text-decoration-thickness: 4px;
+  font: 800 28px/1 Plus Jakarta Sans;
+  letter-spacing: -0.03em;
 }
 
 .mini-stats span {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 8px;
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (width <= 1000px) {
-  .showcase-row {
-    gap: 45px;
+  .bento {
+    grid-template-columns: 1fr;
   }
 
-  .phone-stage,
-  .dual-phone-stage {
-    width: 420px;
+  .bento-tile {
+    height: 460px;
+    padding: 44px 40px;
   }
 
-  .showcase-row.reverse .showcase-copy {
-    padding-left: 0;
+  .tile-copy {
+    max-width: 46%;
+  }
+
+  .tile-phone {
+    bottom: -150px;
+    left: auto;
+    right: 9%;
+    transform: none;
+  }
+
+  .bento-tile:hover .tile-phone {
+    transform: translateY(-14px);
+  }
+
+  .bento-tile:after {
+    left: auto;
+    right: -40px;
+    transform: none;
   }
 }
 
 @media (width <= 760px) {
-  /* Back to the standard mobile section padding */
   .product-section {
-    padding-bottom: 78px;
+    padding-top: 20px;
   }
 
-  .showcase-row {
-    grid-template-columns: 1fr;
-    gap: 45px;
-    min-height: 0;
-    margin-bottom: 110px;
+  .bento-tile {
+    height: 600px;
+    padding: 30px 26px;
+    border-radius: 26px;
   }
 
-  .showcase-row.reverse .phone-stage,
-  .showcase-row.reverse .showcase-copy {
-    order: initial;
+  .tile-copy {
+    max-width: none;
   }
 
-  .phone-stage,
-  .dual-phone-stage {
-    width: 100%;
-    height: 500px;
+  .tile-copy h3 {
+    font-size: 27px;
   }
 
-  .dual-phone-stage {
-    overflow: hidden;
+  .tile-phone {
+    right: auto;
+    bottom: -250px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  .dual-phone-stage > .phone {
-    transform: translate(-45px) rotate(-3deg) scale(0.75);
+  .bento-tile:hover .tile-phone {
+    transform: translate(-50%, -12px);
   }
 
-  .phone-back {
-    right: -50px;
-    transform: rotate(8deg) scale(0.68);
-  }
-
-  .showcase-copy {
-    padding: 0 5px;
-  }
-
-  .showcase-copy .eyebrow {
-    margin-top: 0;
-  }
-
-  .feature-number {
-    font-size: 45px;
+  .bento-tile:after {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }

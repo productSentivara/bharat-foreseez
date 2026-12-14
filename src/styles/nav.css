@@ -7,7 +7,6 @@
   height: 76px;
   border-bottom: 1px solid #e0e3e7cc;
   background: #fafafaeb;
-  box-shadow: 0 1px #ff6a008c;
   backdrop-filter: blur(18px);
 }
 
@@ -36,7 +35,7 @@
 
 .logo-mark {
   display: block;
-  width: 37px;
+  width: 40px;
   height: 40px;
   object-fit: contain;
   transition: transform 0.25s;
@@ -69,7 +68,7 @@
   color: #fff;
 }
 
-/* The saffron and green underline bars */
+/* Underline bars (no longer used by the logo) */
 .logo-bars {
   display: flex;
   gap: 4px;
@@ -81,11 +80,11 @@
   width: 17px;
   height: 2px;
   border-radius: 2px;
-  background: var(--saffron);
+  background: var(--red);
 }
 
 .logo-bars u + u {
-  background: var(--green);
+  background: var(--gold);
 }
 
 /* ---------- Links and menu ---------- */
@@ -106,7 +105,7 @@
 }
 
 .nav-links a:hover {
-  color: var(--saffron-deep);
+  color: var(--red-deep);
 }
 
 /* Shown only on mobile */
@@ -120,34 +119,37 @@
 .culture-ticker {
   position: relative;
   z-index: 6;
-  height: 30px;
+  height: 38px;
   overflow: hidden;
-  border-bottom: 2px solid var(--black);
-  color: var(--ink);
-  background: var(--saffron);
+  color: #fff;
+  background: var(--black);
 }
 
 .culture-ticker-track {
   display: flex;
   width: max-content;
   height: 100%;
-  animation: 24s linear infinite culture-ticker;
+  animation: 30s linear infinite culture-ticker;
 }
 
 .culture-ticker-copy {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding-right: 24px;
-  font: 800 9px Plus Jakarta Sans;
-  letter-spacing: 1.5px;
+  gap: 28px;
+  padding-right: 28px;
+  font: 800 11px Plus Jakarta Sans;
+  letter-spacing: 2px;
   white-space: nowrap;
 }
 
 .culture-ticker-copy i {
-  color: var(--green-deep);
+  color: var(--red-bright);
   font-size: 8px;
   font-style: normal;
+}
+
+.culture-ticker-copy i:nth-of-type(even) {
+  color: var(--gold);
 }
 
 @keyframes culture-ticker {
@@ -216,5 +218,33 @@
   .mobile-cta {
     display: inline-flex;
     width: fit-content;
+  }
+}
+
+/* "Coming soon" status next to the main button */
+.soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--red-deep);
+  background: var(--red-soft);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.soon-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+@media (width <= 1000px) {
+  .soon-pill {
+    display: none;
   }
 }

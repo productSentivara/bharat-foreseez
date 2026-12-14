@@ -7,28 +7,29 @@ import { fairPlay } from '../data/content';
 <section class="section fair-section" id="fair-play">
   <div class="container fair-card">
     <div class="fair-copy">
-      <Eyebrow>FAIR PLAY, ALWAYS</Eyebrow>
+      <Eyebrow light>FAIR PLAY, ALWAYS</Eyebrow>
       <h2>Clear rules.<br /><span>Credible results.</span></h2>
-      <p>No mystery math. Every call is resolved using a named, official source you can check yourself.</p>
+      <p>No mystery math. Every call is decided using a named, official source you can check yourself.</p>
       <div class="fair-badge">
-        <Icon name="shield" size={25} />
-        <div><b>Points only. Always free.</b><span>No real money. No cash value. 18+ only.</span></div>
+        <Icon name="shield" size={26} />
+        <div><b>Points only. Always free.</b><span>No real money. 18+ only.</span></div>
       </div>
     </div>
-    <div class="fair-list">
+    <ol class="fair-list">
       {
-        fairPlay.map((item) => (
-          <div class="fair-item">
-            <span>
-              <Icon name="check" size={18} />
-            </span>
+        fairPlay.map((item, i) => (
+          <li class="fair-item">
+            <span class="fair-num">Rule {String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>
-          </div>
+            <span class="fair-check">
+              <Icon name="check" size={16} />
+            </span>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>

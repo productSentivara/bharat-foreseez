@@ -1,6 +1,6 @@
 ---
 import Eyebrow from './Eyebrow.astro';
-import { socialMarquee, stats, takes, takesHeading } from '../data/content';
+import { socialMarquee, stats, takes, takesHeading, takesNote } from '../data/content';
 ---
 
 <section class="social-section" id="leaderboard">
@@ -8,39 +8,33 @@ import { socialMarquee, stats, takes, takesHeading } from '../data/content';
   <div class="container">
     <div class="stats-band">
       {
-        stats.map((stat, i) => (
-          <>
-            {i > 0 && <i />}
-            <div>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          </>
+        stats.map((stat) => (
+          <div>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
         ))
       }
     </div>
-    <small class="placeholder-note">*Illustrative placeholder figures</small>
 
-    <div class="quotes-head">
-      <Eyebrow>WORD ON THE FEED</Eyebrow>
-      <h2>{takesHeading}</h2>
+    <div class="takes-head">
+      <Eyebrow light>EXAMPLE TAKES</Eyebrow>
+      <h2>{takesHeading.title} <span>{takesHeading.highlight}</span></h2>
     </div>
-    <div class="quotes-grid">
+    <div class="takes-grid">
       {
-        takes.map((take, i) => (
-          <article class="quote-card">
-            <div class="quote-mark">“</div>
-            <p>{take.text}</p>
-            <div class="quote-person">
-              <span class={`avatar avatar-${i + 2}`}>{take.icon}</span>
-              <div>
-                <b>{take.topic}</b>
-                <small>Voted {take.side}</small>
-              </div>
+        takes.map((take) => (
+          <article class="take-card">
+            <div class="take-top">
+              <span class="take-topic">{take.topic}</span>
+              <span class={`take-side ${take.side === 'YES' ? 'side-yes' : 'side-no'}`}>Voted {take.side}</span>
             </div>
+            <p>{take.text}</p>
+            <small>Example take</small>
           </article>
         ))
       }
     </div>
+    <small class="takes-note">{takesNote}</small>
   </div>
 </section>
