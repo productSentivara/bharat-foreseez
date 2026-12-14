@@ -1,6 +1,4 @@
 ---
-import Icon from './Icon.astro';
-
 interface Props {
   /** White text, for dark sections. */
   light?: boolean;
@@ -9,4 +7,4 @@ interface Props {
 const { light = false } = Astro.props;
 ---
 
-<div class={`eyebrow ${light ? 'eyebrow-light' : ''}`}><Icon name="sparkle" size={14} /><slot /></div>
+<div class={`eyebrow ${light ? 'eyebrow-light' : ''}`}><i class="brand-bars" aria-hidden="true"><u></u><u></u></i><slot /></div>

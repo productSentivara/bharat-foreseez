@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 
 <footer>
   <div class="container footer-top">
-    <div>
+    <div class="footer-brand">
       <Logo light />
       <p>{site.tagline}</p>
     </div>
@@ -18,9 +18,10 @@ const year = new Date().getFullYear();
       {socialLinks.map((link) => <a href={link.href} aria-label={link.label}>{link.short}</a>)}
     </div>
   </div>
+  <div class="footer-split" aria-hidden="true"><u></u><u></u></div>
   <div class="container footer-bottom">
     <span>© {year} {site.name}. All rights reserved.</span><span
-      >Foreseez is a free points-based game. No real-money gaming. 18+ only.</span
+      >Launching soon. Foreseez is a free points-based game. No real-money gaming. 18+ only.</span
     >
   </div>
 </footer>

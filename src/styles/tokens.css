@@ -1,28 +1,42 @@
-/* Brand palette and shared custom properties. */
+/*
+ * Brand palette and shared custom properties.
+ * Built from the logo's racing red (#D40000). Change a colour here and it
+ * changes everywhere on the page.
+ */
 :root {
-  /* Saffron (primary) */
-  --saffron: #ff6a00;
-  --saffron-deep: #d45500;
-  --saffron-dark: #8a3a00;
-  --saffron-shadow: #7a3300;
-  --saffron-tint: #fff4ea;
-  --saffron-soft: #ffe3cc;
-  --saffron-wash: #ffe9d6;
+  /* Racing red (primary): the logo, buttons, highlights */
+  --red: #d40000;
+  --red-bright: #ff5a4e; /* red text and marks on the dark sections */
+  --red-deep: #a80000; /* red text on light backgrounds */
+  --red-dark: #8a0000;
+  --red-shadow: #6b0000; /* the solid shadow under red buttons */
+  --red-light: #ff8a80;
+  --red-tint: #fff4f3;
+  --red-soft: #ffe7e5;
+  --red-wash: #ffdcd9;
 
-  /* Green (secondary) */
-  --green: #128c3e;
-  --green-deep: #0d6e30;
-  --green-text: #0d7a37;
-  --green-tint: #e3f5ea;
-  --green-soft: #dff3e6;
+  /* Gold: points, streaks and the second accent */
+  --gold: #f2b705;
+  --gold-soft: #fff3cc;
 
-  /* Neutrals */
-  --black: #0b0b0c;
-  --black-2: #141416;
-  --ink: #14181b;
-  --muted: #57636c;
-  --line: #e0e3e7;
-  --off-white: #fafafa;
+  /* Yes / No (neither side looks "wrong") */
+  --yes: #1f5bd1;
+  --yes-wash: #e8effc;
+  --no: #8c1f5e;
+  --no-wash: #f9e6f0;
+  --no-bar: #e9a9c8;
+
+  /* A right call */
+  --right: #0e7468;
+  --right-wash: #e2f3f0;
+
+  /* Neutrals (warm, with a touch of red) */
+  --black: #1a1214; /* "night": the dark sections */
+  --black-2: #241a1c;
+  --ink: #16110f;
+  --muted: #6e6560;
+  --line: #e9e3df;
+  --off-white: #faf7f5;
 
   /* Pointer position, updated by src/scripts/interactions.ts for the cursor glow */
   --mouse-x: 50vw;

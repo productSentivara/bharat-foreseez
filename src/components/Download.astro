@@ -3,36 +3,82 @@ import Eyebrow from './Eyebrow.astro';
 import Icon from './Icon.astro';
 import LeaderboardPhone from './phones/LeaderboardPhone.astro';
 import { site } from '../data/content';
+
+// The app is not live yet: store badges are shown as "coming soon" and are not links.
+// At launch, turn them back into links to site.playStoreUrl and site.appStoreUrl.
 ---
 
-<section class="download-section" id="download">
-  <div class="download-orb"></div>
+<section class="download-section" id="early-access">
+  <span id="download" class="anchor-alias"></span>
   <div class="container download-grid">
     <div class="download-copy">
-      <Eyebrow light>YOUR NEXT CALL IS WAITING</Eyebrow>
-      <h2>Ready to make<br />your call?</h2>
-      <p>Join India’s social opinion app. Free forever. Bragging rights included.</p>
+      <Eyebrow light>LAUNCHING SOON</Eyebrow>
+      <h2>Be first to<br />make the <span>call.</span></h2>
+      <p>Bharat Foreseez isn’t live yet. Get early access and we’ll tell you the day it launches. Free forever.</p>
+      <form
+        class="early-form"
+        action={site.waitlistFallback}
+        method="POST"
+        data-waitlist-form
+        data-endpoint={site.waitlistEndpoint}
+      >
+        <input type="hidden" name="_subject" value="New early-access sign-up: Bharat Foreseez" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://bharatforeseez.com/?joined=1#early-access" />
+        <!-- Spam trap: people never see or fill this field, bots do. -->
+        <input type="text" name="_honey" class="early-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="early-fields">
+          <label class="early-field">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80" />
+          </label>
+          <label class="early-field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required maxlength="120" />
+          </label>
+          <label class="early-field">
+            <span>Phone <em>(optional)</em></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" />
+          </label>
+          <label class="early-field">
+            <span>City <em>(optional)</em></span>
+            <input type="text" name="city" autocomplete="address-level2" maxlength="60" />
+          </label>
+        </div>
+        <label class="early-check">
+          <input type="checkbox" name="age_18_plus" value="Yes" required />
+          <span>I’m 18 or older and happy to get an email when the app launches.</span>
+        </label>
+        <div class="early-row">
+          <button type="submit" class="button button-ink" data-waitlist-submit>
+            {site.waitlistLabel} <Icon name="arrow" size={18} />
+          </button>
+          <p class="early-status" role="status" aria-live="polite" data-waitlist-status></p>
+        </div>
+      </form>
+      <p class="early-contact" id="contact">
+        Contact us: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      </p>
       <div class="store-row">
-        <a href={site.playStoreUrl} class="store-badge"
-          ><span>●</span>
-          <div><small>GET IT ON</small><b>Google Play</b></div></a
-        >
-        <a href={site.appStoreUrl} class="store-badge"
-          ><span>◆</span>
-          <div><small>Download on the</small><b>App Store</b></div></a
-        >
-        <div class="qr">
-          <div class="qr-pattern"></div>
-          <span>Scan to<br />download</span>
+        <div class="store-badge is-soon" aria-label="Google Play, coming soon">
+          <span>●</span>
+          <div><small>COMING SOON TO</small><b>Google Play</b></div>
+        </div>
+        <div class="store-badge is-soon" aria-label="App Store, coming soon">
+          <span>◆</span>
+          <div><small>COMING SOON TO</small><b>App Store</b></div>
         </div>
       </div>
     </div>
-    <div class="download-phone">
-      <LeaderboardPhone />
+    <div class="download-visual">
+      <div class="download-arch"></div>
+      <div class="download-phone"><LeaderboardPhone /></div>
       <div class="float-rank">
-        <Icon name="trophy" size={22} /><span><small>YOUR RANK</small><b>#24 this week</b></span>
+        <Icon name="trophy" size={22} /><span><small>DAY ONE</small><b>Leaderboard opens at launch</b></span>
       </div>
+      <div class="download-sticker">COMING<br />SOON</div>
     </div>
-    <div class="download-sticker">PROVE<br />YOUR TAKE</div>
   </div>
 </section>

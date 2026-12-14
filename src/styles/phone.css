@@ -54,7 +54,7 @@
 .mini-logo {
   display: block;
   width: 22px;
-  height: 24px;
+  height: 22px;
   object-fit: contain;
 }
 
@@ -70,7 +70,7 @@
 
 .phone-tabs b {
   position: relative;
-  color: var(--saffron-deep);
+  color: var(--red-deep);
 }
 
 .phone-tabs b:after {
@@ -79,7 +79,7 @@
   bottom: -9px;
   inset-inline: 0;
   height: 2px;
-  background: var(--saffron);
+  background: var(--red);
 }
 
 /* ---------- Question card ---------- */
@@ -105,16 +105,16 @@
 .topic-tag {
   padding: 4px 7px;
   border-radius: 20px;
-  color: var(--saffron-dark);
-  background: var(--saffron-soft);
+  color: var(--red-dark);
+  background: var(--red-soft);
   font-size: 7px;
   font-weight: 800;
   letter-spacing: 0.7px;
 }
 
 .topic-tag.coral {
-  color: var(--saffron-dark);
-  background: var(--saffron-soft);
+  color: var(--red-dark);
+  background: var(--red-soft);
 }
 
 .time-tag {
@@ -173,13 +173,13 @@
 }
 
 .vote-yes {
-  color: var(--green-text);
-  background: var(--green-soft);
+  color: var(--yes);
+  background: var(--yes-wash);
 }
 
 .vote-no {
-  color: #d64250;
-  background: #ffeaec;
+  color: var(--no);
+  background: var(--no-wash);
 }
 
 /* Yes/No split bar; the width is set inline and animated on vote */
@@ -187,14 +187,14 @@
   height: 5px;
   overflow: hidden;
   border-radius: 4px;
-  background: #ff8e99;
+  background: var(--no-bar);
 }
 
 .vote-track span {
   display: block;
   width: 62%;
   height: 100%;
-  background: var(--green);
+  background: var(--yes);
   animation: 1.5s ease-out both vote;
   transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -229,8 +229,8 @@
   margin-top: 8px;
   padding: 6px;
   border-radius: 7px;
-  color: var(--saffron-dark);
-  background: var(--saffron-wash);
+  color: var(--red-dark);
+  background: var(--red-wash);
   font-size: 6px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -264,7 +264,7 @@
   margin: 7px 0 12px;
   padding: 11px;
   border-radius: 10px;
-  background: var(--saffron-wash);
+  background: var(--red-wash);
   font: 700 13px/1.4 Plus Jakarta Sans;
 }
 
@@ -278,7 +278,7 @@
 }
 
 .debate-filter b {
-  color: var(--saffron-deep);
+  color: var(--red-deep);
 }
 
 .comment-row {
@@ -295,8 +295,8 @@
 .comment-row em {
   padding: 2px 4px;
   border-radius: 8px;
-  color: var(--green-text);
-  background: var(--green-soft);
+  color: var(--yes);
+  background: var(--yes-wash);
   font-size: 6px;
   font-style: normal;
 }
@@ -330,12 +330,12 @@
 }
 
 .points-total strong {
-  color: var(--saffron);
+  color: var(--red-bright);
   font: 800 28px Plus Jakarta Sans;
 }
 
 .points-total span {
-  color: #7fe0a3;
+  color: var(--gold);
   font-size: 8px;
 }
 
@@ -356,7 +356,7 @@
 }
 
 .streak-row b {
-  color: var(--saffron-deep);
+  color: var(--red-deep);
   font-size: 14px;
 }
 
@@ -388,13 +388,13 @@
 }
 
 .point-win {
-  color: var(--green-text);
-  background: var(--green-soft);
+  color: var(--right);
+  background: var(--right-wash);
 }
 
 .point-loss {
-  color: #d64250;
-  background: #ffeaec;
+  color: var(--no);
+  background: var(--no-wash);
 }
 
 .point-row div {
@@ -411,7 +411,7 @@
 }
 
 .point-row strong {
-  color: var(--green-text);
+  color: var(--right);
   font-size: 9px;
 }
 
@@ -426,7 +426,7 @@
 }
 
 .week-tabs b {
-  color: var(--saffron-deep);
+  color: var(--red-deep);
 }
 
 .podium {
@@ -457,11 +457,11 @@
 .podium .winner .avatar {
   width: 54px;
   height: 54px;
-  border-color: #f8d873;
+  border-color: var(--gold);
 }
 
 .podium b {
-  color: var(--saffron-deep);
+  color: var(--red-deep);
   font-size: 9px;
 }
 
@@ -470,7 +470,7 @@
 }
 
 .crown {
-  color: #d4aa24;
+  color: #b38600;
   line-height: 0.7;
 }
 
@@ -486,6 +486,6 @@
 }
 
 .rank-row.you {
-  color: var(--saffron-deep);
-  background: var(--saffron-wash);
+  color: var(--red-deep);
+  background: var(--red-wash);
 }

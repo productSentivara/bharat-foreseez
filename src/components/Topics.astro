@@ -11,18 +11,15 @@ import { topics } from '../data/content';
         <Eyebrow>FIND YOUR THING</Eyebrow>
         <h2>Big questions.<br /><span>Every kind of curious.</span></h2>
       </div>
-      <p>Whatever you follow, there’s a conversation waiting for your take.</p>
+      <p>Whatever you follow, there’ll be a conversation waiting for your take. Here’s what you’ll find at launch.</p>
     </div>
-    <div class="topic-filter-row"><span>YOUR FEED, YOUR RULES</span><b>Pick a rabbit hole ↓</b></div>
-    <div class="topics-grid">
+    <div class="topic-board">
       {
-        topics.map((topic) => (
-          <a href="#download" class={`topic-card topic-${topic.color}`}>
-            <span class="topic-icon">{topic.icon}</span>
-            <div>
-              <h3>{topic.name}</h3>
-              <p>{topic.live} live</p>
-            </div>
+        topics.map((topic, i) => (
+          <a href="#early-access" class="topic-row">
+            <span class="topic-index">{String(i + 1).padStart(2, '0')}</span>
+            <span class="topic-icon" aria-hidden="true">{topic.icon}</span>
+            <h3>{topic.name}</h3>
             <Icon name="arrow" size={20} />
           </a>
         ))

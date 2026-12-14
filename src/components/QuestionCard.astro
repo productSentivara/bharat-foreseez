@@ -6,9 +6,11 @@ import { featuredQuestion as q } from '../data/content';
 interface Props {
   /** Smaller version used inside the phone mockups. */
   compact?: boolean;
+  /** Show the debating/calls counts (only inside phone mockups, which are clearly app screens). */
+  showMeta?: boolean;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, showMeta = true } = Astro.props;
 ---
 
 <div class={`question-card ${compact ? 'compact' : ''} `} data-question-card>
@@ -20,7 +22,15 @@ const { compact = false } = Astro.props;
     <button type="button" class="vote-no" data-vote="no">No <strong>{100 - q.yes}%</strong></button>
   </div>
   <div class="vote-track"><span style={`width: ${q.yes}%;`}></span></div>
-  <div class="question-meta">
-    <span><Icon name="chat" size={15} />{q.debating} debating</span><span>{q.calls} calls</span>
-  </div>
+  {
+    showMeta ? (
+      <div class="question-meta">
+        <span><Icon name="chat" size={15} />{q.debating} debating</span><span>{q.calls} calls</span>
+      </div>
+    ) : (
+      <div class="question-meta">
+        <span><Icon name="chat" size={15} />Sample question</span><span>Tap to try</span>
+      </div>
+    )
+  }
 </div>

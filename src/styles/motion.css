@@ -5,8 +5,8 @@
  */
 
 .section,
-.showcase-row,
-.quote-card,
+.bento-tile,
+.take-card,
 .fair-card {
   opacity: 0;
   transform: translateY(28px);
@@ -17,15 +17,27 @@
 }
 
 .section.is-visible,
-.showcase-row.is-visible,
-.quote-card.is-visible,
+.bento-tile.is-visible,
+.take-card.is-visible,
 .fair-card.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.quote-card:nth-child(2).is-visible {
-  transform: rotate(1.5deg);
+/* Stagger the tiles and cards in each row */
+.bento-tile:nth-child(2),
+.take-card:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.bento-tile:nth-child(3),
+.take-card:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.take-card.is-visible:hover {
+  transform: translateY(-6px);
+  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {

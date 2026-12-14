@@ -1,0 +1,10 @@
+// Cloudflare settings: serve the built Astro site (the dist folder) as static files.
+// The empty "previews" block lets pull requests get a preview link.
+{
+  "name": "bharat-foreseez",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "previews": {}
+}
