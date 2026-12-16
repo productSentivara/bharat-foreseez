@@ -7,9 +7,9 @@ export const site = {
   tagline: 'People’s opinions. A brighter tomorrow.',
   title: 'Bharat Foreseez | People’s opinions. A brighter tomorrow.',
   description:
-    "Bharat Foreseez is launching soon: a free social opinion app for India. Make Yes/No calls on what's happening, debate with people who care, and earn points and rank. Points only, no real money.",
+    "Bharat Foreseez is launching soon: a free social opinion app for India. Predict what happens next, debate with people who care, and earn points and rank. Points only, no real money.",
   ogTitle: 'Bharat Foreseez | People’s opinions. A brighter tomorrow.',
-  ogDescription: 'Coming soon. Make your call, say why, climb the ranks. Free, points only, 18+.',
+  ogDescription: 'Coming soon. Predict what happens next, say why, climb the ranks. Free, points only, 18+.',
   contactEmail: 'info@sentivara.ai',
   /** The app is not live yet. Every "Get early access" button scrolls to the sign-up form. */
   waitlistUrl: '#early-access',
@@ -42,7 +42,7 @@ export const navLinks = [
 /** Scrolling strip under the nav. */
 export const cultureTicker = [
   'COMING SOON',
-  'MAKE YOUR CALL',
+  'PREDICT WHAT’S NEXT',
   'SAY WHY',
   'CLIMB THE RANKS',
   'SABKI RAAY, EK JAGAH',
@@ -68,9 +68,9 @@ export const secondaryQuestion = { topic: 'TECH', title: 'Will AI phones lead sa
 
 export const steps = [
   { title: 'Pick your world', text: 'From cricket to culture, follow the topics you actually care about.' },
-  { title: 'Make your call', text: 'Tap Yes or No on a question. Simple, quick, and completely free.' },
+  { title: 'Predict', text: 'Tap Yes or No on a question. Simple, quick, and completely free.' },
   { title: 'Say why', text: 'Share your take, find your people, and join a lively debate.' },
-  { title: 'Climb the ranks', text: 'Official results decide each call. Build points, accuracy, and your rank.' },
+  { title: 'Climb the ranks', text: 'Official results decide each prediction. Build points, accuracy, and your rank.' },
 ];
 
 export const feedFeatures = [
@@ -124,9 +124,9 @@ export const pointsHistory = {
   accuracy: '72%',
   streak: '8',
   activity: [
-    { title: 'Series call result', meta: 'Today · Right', points: '+120', won: true },
-    { title: 'Market call result', meta: 'Today · Right', points: '+80', won: true },
-    { title: 'Tech call result', meta: 'Today · Missed', points: '−20', won: false },
+    { title: 'Series prediction', meta: 'Today · Right', points: '+120', won: true },
+    { title: 'Market prediction', meta: 'Today · Right', points: '+80', won: true },
+    { title: 'Tech prediction', meta: 'Today · Missed', points: '−20', won: false },
   ],
 };
 
@@ -148,7 +148,7 @@ export const topics = [
 ];
 
 export const fairPlay = [
-  { title: 'Rules before the call', text: 'Every question states exactly how and when it will be resolved.' },
+  { title: 'Rules before you predict', text: 'Every question states exactly how and when it will be resolved.' },
   { title: 'Evidence you can open', text: 'Every result includes a direct link to the official source.' },
   { title: 'Cancelled means points returned', text: 'If an event is cancelled, the question closes and everyone gets their points back.' },
   { title: 'Skill, opinion, community', text: 'Foreseez is a free game of skill and opinion—not a money game.' },
@@ -161,7 +161,7 @@ export const stats = [
   { value: '18+', label: 'Only, always' },
 ];
 
-export const socialMarquee = 'BIG TAKES · SMART CALLS · ZERO BORING · ';
+export const socialMarquee = 'BIG TAKES · SMART PREDICTIONS · ZERO BORING · ';
 
 // Example takes, the kind of opinions people post in debates. They are
 // illustrative content, not user reviews, so they carry no personal names.
@@ -176,7 +176,7 @@ export const takes = [
     side: 'YES',
   },
   {
-    text: '“Everyone’s calling a rally after the policy meeting. I think the market priced it in weeks ago. Sticking with No.”',
+    text: '“Everyone’s predicting a rally after the policy meeting. I think the market priced it in weeks ago. Sticking with No.”',
     topic: 'Markets',
     icon: '↗',
     side: 'NO',
@@ -222,7 +222,7 @@ export const faqs = [
   },
   {
     question: 'How do I climb the leaderboard?',
-    answer: 'Make accurate calls, build streaks, and earn points when results come in. Consistency beats guesswork.',
+    answer: 'Make accurate predictions, build streaks, and earn points when results come in. Consistency beats guesswork.',
   },
 ];
 
