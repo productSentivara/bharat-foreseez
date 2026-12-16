@@ -100,6 +100,7 @@
 .nav-links a:not(.button) {
   color: #333b40;
   font-size: 13px;
+  white-space: nowrap;
   font-weight: 600;
   transition: color 0.2s;
 }
@@ -167,32 +168,28 @@
   }
 }
 
-@media (width <= 760px) {
-  .nav {
-    height: 68px;
-  }
-
-  .nav-inner {
-    width: min(100% - 32px, 540px);
-  }
-
+/* Below 900px the links no longer fit beside the logo, so they move into a
+   drop-down panel, toggled with .open. The main button stays until 760px. */
+@media (width <= 900px) {
   .desktop-cta {
-    display: none;
+    margin-left: auto;
   }
 
   .menu-button {
     display: grid;
     place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 10px;
     border: 0;
     color: var(--ink);
     background: 0 0;
   }
 
-  /* Links become a drop-down panel, toggled with .open */
   .nav-links {
     display: grid;
     position: absolute;
-    top: 68px;
+    top: 100%;
     right: 0;
     left: 0;
     z-index: -1;
@@ -213,6 +210,20 @@
 
   .nav-links a:not(.button) {
     font-size: 15px;
+  }
+}
+
+@media (width <= 760px) {
+  .nav {
+    height: 68px;
+  }
+
+  .nav-inner {
+    width: min(100% - 32px, 540px);
+  }
+
+  .desktop-cta {
+    display: none;
   }
 
   .mobile-cta {
@@ -243,7 +254,8 @@
   background: var(--red);
 }
 
-@media (width <= 1000px) {
+/* Hidden where it would push the links into the logo */
+@media (width <= 1100px) {
   .soon-pill {
     display: none;
   }

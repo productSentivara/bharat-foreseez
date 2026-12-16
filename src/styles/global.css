@@ -6,6 +6,7 @@
  * imported in cascade order: later files may rely on overriding earlier ones.
  *
  * Breakpoints used throughout: 1000px (tablet), 760px (mobile), 390px (small phones).
+ * The top menu also uses 900px and 1100px (see nav.css).
  */
 @import 'tailwindcss' source('../');
 
