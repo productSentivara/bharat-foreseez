@@ -71,7 +71,7 @@ document.querySelectorAll<HTMLElement>('[data-question-card]').forEach((card) =>
     if (!card.querySelector('.vote-confirmation')) {
       const confirmation = document.createElement('div');
       confirmation.className = 'vote-confirmation';
-      confirmation.innerHTML = `${sparkle} NICE CALL. GET EARLY ACCESS TO MAKE IT COUNT.`;
+      confirmation.innerHTML = `${sparkle} NICE ONE. GET EARLY ACCESS TO MAKE IT COUNT.`;
       card.append(confirmation);
     }
   };
