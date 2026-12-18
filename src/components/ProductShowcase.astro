@@ -12,7 +12,7 @@ import { feedFeatures, rankStats } from '../data/content';
     <div class="section-head split-head">
       <div>
         <Eyebrow>A FIRST LOOK AT THE APP</Eyebrow>
-        <h2>Everything you need<br />to <span>predict.</span></h2>
+        <h2>Everything you need<br />to <span>forecast.</span></h2>
       </div>
       <p>A feed of questions, real debates and a rank that shows how good your instincts really are. Screens show sample data.</p>
     </div>
@@ -21,7 +21,7 @@ import { feedFeatures, rankStats } from '../data/content';
       <article class="bento-tile tile-feed">
         <div class="tile-copy">
           <span class="tile-num">01 · Question feed</span>
-          <h3>There’s always something worth predicting.</h3>
+          <h3>There’s always something worth forecasting.</h3>
           <ul>
             {feedFeatures.map((feature) => <li><Icon name="check" size={15} />{feature}</li>)}
           </ul>
@@ -32,7 +32,7 @@ import { feedFeatures, rankStats } from '../data/content';
       <article class="bento-tile tile-debate">
         <div class="tile-copy">
           <span class="tile-num">02 · Real debates</span>
-          <h3>Don’t just predict.<br />Say why.</h3>
+          <h3>Don’t just forecast.<br />Say why.</h3>
           <p>Make your case, challenge the crowd, and find people who see what you see.</p>
         </div>
         <div class="tile-phone"><DebatePhone /></div>
@@ -41,7 +41,7 @@ import { feedFeatures, rankStats } from '../data/content';
       <article class="bento-tile tile-rank">
         <div class="tile-copy">
           <span class="tile-num">03 · Points &amp; ranks</span>
-          <h3>Predict it right. Own your rank.</h3>
+          <h3>Forecast it right. Own your rank.</h3>
           <div class="mini-stats">
             {rankStats.map((stat) => <div><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
           </div>
