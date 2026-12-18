@@ -20,7 +20,7 @@ import { feedFeatures, rankStats } from '../data/content';
     <div class="bento">
       <article class="bento-tile tile-feed">
         <div class="tile-copy">
-          <span class="tile-num">01 · Question feed</span>
+          <span class="tile-num">01 · Question Feed</span>
           <h3>There’s always something worth forecasting.</h3>
           <ul>
             {feedFeatures.map((feature) => <li><Icon name="check" size={15} />{feature}</li>)}
@@ -31,7 +31,7 @@ import { feedFeatures, rankStats } from '../data/content';
 
       <article class="bento-tile tile-debate">
         <div class="tile-copy">
-          <span class="tile-num">02 · Real debates</span>
+          <span class="tile-num">02 · Real Debates</span>
           <h3>Don’t just forecast.<br />Say why.</h3>
           <p>Make your case, challenge the crowd, and find people who see what you see.</p>
         </div>
@@ -40,7 +40,7 @@ import { feedFeatures, rankStats } from '../data/content';
 
       <article class="bento-tile tile-rank">
         <div class="tile-copy">
-          <span class="tile-num">03 · Points &amp; ranks</span>
+          <span class="tile-num">03 · Points &amp; Ranks</span>
           <h3>Forecast it right. Own your rank.</h3>
           <div class="mini-stats">
             {rankStats.map((stat) => <div><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
