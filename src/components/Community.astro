@@ -18,7 +18,7 @@ import { socialMarquee, stats, takes, takesHeading, takesNote } from '../data/co
     </div>
 
     <div class="takes-head">
-      <Eyebrow light>EXAMPLE TAKES</Eyebrow>
+      <Eyebrow light>EXAMPLE OPINIONS</Eyebrow>
       <h2>{takesHeading.title} <span>{takesHeading.highlight}</span></h2>
     </div>
     <div class="takes-grid">
@@ -27,10 +27,9 @@ import { socialMarquee, stats, takes, takesHeading, takesNote } from '../data/co
           <article class="take-card">
             <div class="take-top">
               <span class="take-topic">{take.topic}</span>
-              <span class={`take-side ${take.side === 'YES' ? 'side-yes' : 'side-no'}`}>Predicted {take.side}</span>
+              <span class={`take-side ${take.side === 'YES' ? 'side-yes' : 'side-no'}`}>Forecast {take.side}</span>
             </div>
             <p>{take.text}</p>
-            <small>Example take</small>
           </article>
         ))
       }
