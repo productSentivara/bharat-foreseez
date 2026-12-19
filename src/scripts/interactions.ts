@@ -94,7 +94,7 @@ const showThanks = (form: HTMLFormElement) => {
   const title = document.createElement('b');
   title.textContent = 'You’re on the list.';
   const line = document.createElement('p');
-  line.textContent = 'We’ll email you the day Bharat Foreseez launches. Bolo, kya hoga?';
+  line.textContent = 'We’ll email you the day Bharat Foreseez launches.';
   thanks.append(title, line);
   form.replaceWith(thanks);
   thanks.focus();
