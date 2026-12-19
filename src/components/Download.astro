@@ -17,15 +17,11 @@ import { site } from '../data/content';
       <p>Bharat Foreseez isn’t live yet. Get early access and we’ll tell you the day it launches. Free forever.</p>
       <form
         class="early-form"
-        action={site.waitlistFallback}
+        action={site.waitlistEndpoint}
         method="POST"
         data-waitlist-form
         data-endpoint={site.waitlistEndpoint}
       >
-        <input type="hidden" name="_subject" value="New early-access sign-up: Bharat Foreseez" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://bharatforeseez.com/?joined=1#early-access" />
         <!-- Spam trap: people never see or fill this field, bots do. -->
         <input type="text" name="_honey" class="early-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 

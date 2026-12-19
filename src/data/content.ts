@@ -14,14 +14,11 @@ export const site = {
   /** The app is not live yet. Every "Get early access" button scrolls to the sign-up form. */
   waitlistUrl: '#early-access',
   /**
-   * Where the early-access form sends sign-ups. FormSubmit (formsubmit.co) emails
-   * each one to the address at the end. The very first sign-up sends an
-   * activation email to that inbox: click "Activate Form" once, and every
-   * sign-up after that arrives as an email.
+   * Where the early-access form sends sign-ups. The site's own server code
+   * (worker/index.ts) saves each one as a row in the Cloudflare D1 database
+   * "foreseez-website", table early_access.
    */
-  waitlistEndpoint: 'https://formsubmit.co/ajax/info@sentivara.ai',
-  /** The same form without JavaScript (a normal page submit). */
-  waitlistFallback: 'https://formsubmit.co/info@sentivara.ai',
+  waitlistEndpoint: '/api/early-access',
   waitlistLabel: 'Get early access',
   /** Status shown in badges around the page. Change to '' at launch. */
   launchStatus: 'Coming soon',

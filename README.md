@@ -23,6 +23,10 @@ Upload the **contents** of `dist/` to the web root.
 ## Project layout
 
 ```
+worker/
+  index.ts                    server code: /api/early-access saves sign-ups (everything else is static files)
+migrations/
+  0001_early_access.sql       creates the early_access table in D1 (never edit after it has run)
 public/
   favicon.png                 copied to the site root as-is
 src/
@@ -60,6 +64,23 @@ src/
     fair-play.css, community.css, faq.css, download.css, footer.css
     motion.css                scroll-reveal + prefers-reduced-motion (loaded last)
 ```
+
+## Early-access sign-ups
+
+The form on the page posts to `/api/early-access`. The code in `worker/index.ts` checks it
+(name, valid email, 18+ ticked, spam trap empty, at most 5 tries a minute from one connection)
+and saves one row per email in the Cloudflare D1 database **foreseez-website**, table
+`early_access`. Signing up again with the same email updates the row and keeps the first date.
+Times are India time. Sign-ups made from a preview link go to a separate test database,
+**foreseez-website-preview**, so tests never mix with the real list.
+
+To see them: Cloudflare dashboard → Storage & Databases → D1 SQL database → foreseez-website.
+
+To change the table, add a new numbered file in `migrations/` (for example `0002_...sql`) and apply
+it to both databases:
+`npx wrangler d1 migrations apply foreseez-website --remote` and
+`npx wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.jsonc`.
+Never edit a file that has run.
 
 ## Common edits
 

@@ -1,10 +1,52 @@
-// Cloudflare settings: serve the built Astro site (the dist folder) as static files.
-// The empty "previews" block lets pull requests get a preview link.
+// Cloudflare settings for bharatforeseez.com.
+// - The built Astro site (the dist folder) is served as static files.
+// - Addresses starting with /api/ go to the small server code in worker/index.ts.
+// - The empty "previews" block lets pull requests get a preview link.
 {
   "name": "bharat-foreseez",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
-  "previews": {}
+  // Early-access sign-ups (the real list). The table is created by the files in migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "foreseez-website",
+      "database_id": "76585e4f-293b-40c8-aa25-525722a4623f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // At most 5 sign-ups a minute from one connection.
+  "ratelimits": [
+    {
+      "name": "SIGNUP_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": true },
+  // Settings for pull-request preview links. Previews do not inherit the settings
+  // above, so they are listed again here. Previews save sign-ups in a separate
+  // test database, so tests never mix with the real list.
+  // To change its table, see wrangler.preview-migrations.jsonc.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "foreseez-website-preview",
+        "database_id": "e97f3d2c-02d3-4dbc-a544-2f6da34f6d0d"
+      }
+    ],
+    "ratelimits": [
+      {
+        "name": "SIGNUP_LIMITER",
+        "namespace_id": "1002",
+        "simple": { "limit": 5, "period": 60 }
+      }
+    ]
+  }
 }
