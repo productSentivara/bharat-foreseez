@@ -74,6 +74,11 @@ async function earlyAccess(request: Request, env: Env): Promise<Response> {
       ? Response.json(ok ? { success: true } : { success: false, reason }, { status })
       : Response.redirect(`${url.origin}/?joined=${ok ? '1' : 'error'}#early-access`, 303);
 
+  if (!env.DB || !env.SIGNUP_LIMITER) {
+    console.error('early_access: DB or SIGNUP_LIMITER binding is missing');
+    return reply(false, 500, 'not_configured');
+  }
+
   // A limit of a few sign-ups a minute from one connection. The address is used for
   // counting only and is never saved.
   const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';

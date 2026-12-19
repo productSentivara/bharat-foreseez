@@ -71,12 +71,16 @@ The form on the page posts to `/api/early-access`. The code in `worker/index.ts`
 (name, valid email, 18+ ticked, spam trap empty, at most 5 tries a minute from one connection)
 and saves one row per email in the Cloudflare D1 database **foreseez-website**, table
 `early_access`. Signing up again with the same email updates the row and keeps the first date.
-Times are India time. Sign-ups made from a preview link are saved with `source = 'preview'`.
+Times are India time. Sign-ups made from a preview link go to a separate test database,
+**foreseez-website-preview**, so tests never mix with the real list.
 
 To see them: Cloudflare dashboard → Storage & Databases → D1 SQL database → foreseez-website.
 
 To change the table, add a new numbered file in `migrations/` (for example `0002_...sql`) and apply
-it with `npx wrangler d1 migrations apply foreseez-website --remote`. Never edit a file that has run.
+it to both databases:
+`npx wrangler d1 migrations apply foreseez-website --remote` and
+`npx wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.jsonc`.
+Never edit a file that has run.
 
 ## Common edits
 

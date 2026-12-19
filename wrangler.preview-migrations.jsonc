@@ -1,0 +1,13 @@
+// Only used to apply table changes (migrations/) to the preview test database:
+//   npx wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.jsonc
+// Must point to the same database as "previews" in wrangler.jsonc.
+{
+  "d1_databases": [
+    {
+      "binding": "PREVIEW_DB",
+      "database_name": "foreseez-website-preview",
+      "database_id": "e97f3d2c-02d3-4dbc-a544-2f6da34f6d0d",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
