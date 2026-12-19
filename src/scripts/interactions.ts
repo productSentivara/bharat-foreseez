@@ -80,8 +80,9 @@ document.querySelectorAll<HTMLElement>('[data-question-card]').forEach((card) =>
   noButton.addEventListener('click', () => vote('no'));
 });
 
-// Early-access form: sends the sign-up to the inbox in site.waitlistEndpoint
-// (via FormSubmit) and shows a thank-you in place of the form.
+// Early-access form: sends the sign-up to site.waitlistEndpoint (the site's own
+// server code, which saves it in the Cloudflare D1 database) and shows a
+// thank-you in place of the form.
 // Without JavaScript the form still posts as a normal page submit.
 const waitlistForm = document.querySelector<HTMLFormElement>('[data-waitlist-form]');
 
@@ -100,10 +101,17 @@ const showThanks = (form: HTMLFormElement) => {
 };
 
 if (waitlistForm) {
-  // Back from a no-JavaScript submit.
-  if (new URLSearchParams(location.search).get('joined') === '1') showThanks(waitlistForm);
-
   const status = waitlistForm.querySelector<HTMLElement>('[data-waitlist-status]')!;
+  const showError = (message = 'That didn’t go through. Please try again, or email info@sentivara.ai.') => {
+    status.classList.add('is-error');
+    status.textContent = message;
+  };
+
+  // Back from a no-JavaScript submit.
+  const joined = new URLSearchParams(location.search).get('joined');
+  if (joined === '1') showThanks(waitlistForm);
+  else if (joined === 'error') showError();
+
   const submit = waitlistForm.querySelector<HTMLButtonElement>('[data-waitlist-submit]')!;
   const endpoint = waitlistForm.dataset.endpoint!;
 
@@ -112,7 +120,6 @@ if (waitlistForm) {
     if (!waitlistForm.reportValidity()) return;
 
     const data = Object.fromEntries(new FormData(waitlistForm).entries());
-    delete data._next;
     status.textContent = '';
     status.classList.remove('is-error');
     submit.disabled = true;
@@ -125,13 +132,17 @@ if (waitlistForm) {
         body: JSON.stringify(data),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === 'false' || result.success === false) throw new Error('send failed');
+      if (response.status === 429) throw new Error('too_many');
+      if (!response.ok || result.success !== true) throw new Error('send failed');
       showThanks(waitlistForm);
-    } catch {
+    } catch (error) {
       submit.disabled = false;
       submit.firstChild!.textContent = 'Get early access ';
-      status.classList.add('is-error');
-      status.textContent = 'That didn’t go through. Please try again, or email info@sentivara.ai.';
+      showError(
+        error instanceof Error && error.message === 'too_many'
+          ? 'Too many tries. Please wait a minute and try again.'
+          : undefined,
+      );
     }
   });
 }
